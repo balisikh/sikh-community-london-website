@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b3d2e" />
+    <meta
+      name="description"
+      content="A community website for the Sikh community in London—events, resources, seva, and getting connected."
+    />
+
+    <title>Sikh Community London</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tiro+Gurmukhi:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Sikh Community London home">
+          <span class="brand-mark" aria-hidden="true">ੴ</span>
+          <span class="brand-text">
+            <span class="brand-title">Sikh Community London</span>
+            <span class="brand-subtitle">Sangat • Seva • Simran</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle__icon" aria-hidden="true"></span>
+          <span class="sr-only">Open menu</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" data-nav>
+          <a href="./index.html">Home</a>
+          <a href="./about.html">About</a>
+          <a href="./events.html">Events</a>
+          <a href="./gurdwaras.html">Gurdwaras</a>
+          <a href="./resources.html">Resources</a>
+          <a href="./seva.html">Seva</a>
+          <a href="./contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">For the Sikh community in London</p>
+            <h1 class="hero-title">
+              Find <span class="accent">sangat</span>, discover <span class="accent">seva</span>, and stay connected.
+            </h1>
+            <p class="hero-lede">
+              A welcoming hub for events, local gurdwaras, resources for families and students, and ways to serve the
+              community—together.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#events">See upcoming events</a>
+              <a class="btn btn-ghost" href="#seva">Volunteer (Seva)</a>
+            </div>
+
+            <div class="hero-highlights" role="list">
+              <div class="pill" role="listitem">
+                <span class="pill-k">Weekly</span>
+                <span class="pill-v">programmes & classes</span>
+              </div>
+              <div class="pill" role="listitem">
+                <span class="pill-k">London</span>
+                <span class="pill-v">gurdwaras & support</span>
+              </div>
+              <div class="pill" role="listitem">
+                <span class="pill-k">Seva</span>
+                <span class="pill-v">volunteering opportunities</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card" aria-label="Daily reflection card">
+            <div class="card">
+              <p class="card-label">Today’s reflection</p>
+              <p class="gurmukhi" data-gurbani>
+                ਮਨ ਤੂੰ ਜੋਤਿ ਸਰੂਪੁ ਹੈ ਆਪਣਾ ਮੂਲੁ ਪਛਾਣੁ ॥
+              </p>
+              <p class="card-note" data-gurbani-meaning>
+                Recognise your origin: your mind is of the nature of the Divine Light.
+              </p>
+
+              <div class="divider"></div>
+
+              <div class="meta">
+                <div class="meta-item">
+                  <span class="meta-k">Next event</span>
+                  <span class="meta-v" data-next-event>Loading…</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-k">Weather-ready</span>
+                  <span class="meta-v">Bring a scarf & water</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="trust">
+              <p class="trust-title">Built for the community</p>
+              <ul class="trust-list">
+                <li>Mobile-friendly, accessible layout</li>
+                <li>Privacy-respecting (no trackers)</li>
+                <li>Easy to extend with new events</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="events" aria-labelledby="events-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="events-title">Events in London</h2>
+              <p class="muted">
+                Browse upcoming programmes, talks, kirtan, classes, and community gatherings. Use the filters to find
+                what you need.
+              </p>
+            </div>
+
+            <div class="filters" aria-label="Event filters">
+              <label class="field">
+                <span class="field-label">Type</span>
+                <select data-filter-type>
+                  <option value="all">All</option>
+                  <option value="kirtan">Kirtan</option>
+                  <option value="class">Class</option>
+                  <option value="talk">Talk</option>
+                  <option value="seva">Seva</option>
+                  <option value="family">Family</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Area</span>
+                <select data-filter-area>
+                  <option value="all">All</option>
+                  <option value="southall">Southall</option>
+                  <option value="ilford">Ilford</option>
+                  <option value="hounslow">Hounslow</option>
+                  <option value="central">Central</option>
+                  <option value="online">Online</option>
+                </select>
+              </label>
+
+              <label class="field field-grow">
+                <span class="field-label">Search</span>
+                <input data-filter-query type="search" placeholder="Try: kirtan, Punjabi, youth, langar…" />
+              </label>
+            </div>
+          </div>
+
+          <div class="grid" data-events-grid aria-live="polite"></div>
+
+          <div class="empty-state" data-events-empty hidden>
+            <h3>No events match those filters</h3>
+            <p class="muted">Try clearing the search or selecting “All”.</p>
+            <button class="btn btn-ghost" type="button" data-clear-filters>Clear filters</button>
+          </div>
+
+          <div class="callout">
+            <div class="callout-copy">
+              <h3>Want to add an event?</h3>
+              <p class="muted">
+                This site is meant to be maintained by the community. Share your event details and we’ll add it to the
+                list.
+              </p>
+            </div>
+            <a class="btn btn-primary" href="#contact">Send event details</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="gurdwaras" aria-labelledby="gurdwaras-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="gurdwaras-title">Gurdwaras & Sangat</h2>
+              <p class="muted">
+                A starter list to help you find a nearby sangat. Please verify timings on official channels before you
+                travel.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card place">
+              <h3>Southall</h3>
+              <p class="muted">A major hub for sangat and programmes in West London.</p>
+              <ul class="list">
+                <li>Daily divan & kirtan (varies by gurdwara)</li>
+                <li>Punjabi/Gurmukhi classes (seasonal)</li>
+                <li>Langar & seva opportunities</li>
+              </ul>
+            </article>
+
+            <article class="card place">
+              <h3>Ilford</h3>
+              <p class="muted">A strong East London community with family programmes.</p>
+              <ul class="list">
+                <li>Youth activities</li>
+                <li>Community support and seva</li>
+                <li>Weekend programmes</li>
+              </ul>
+            </article>
+
+            <article class="card place">
+              <h3>Central London</h3>
+              <p class="muted">Helpful for students and workers commuting into the city.</p>
+              <ul class="list">
+                <li>Pop-up meetups and talks</li>
+                <li>Student support networks</li>
+                <li>Online options when travel is hard</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="note">
+            <p>
+              If you’d like, I can also add a proper interactive map and a vetted list of specific gurdwaras (names,
+              addresses, websites) once you provide the details you want included.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="resources" aria-labelledby="resources-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="resources-title">Resources</h2>
+              <p class="muted">Quick links for learning, wellbeing, and getting support in London.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card">
+              <h3>Learning</h3>
+              <p class="muted">Gurmukhi, Punjabi, kirtan basics, and Sikh history.</p>
+              <div class="chips">
+                <span class="chip">Beginner-friendly</span>
+                <span class="chip">Youth</span>
+                <span class="chip">Adults</span>
+              </div>
+              <ul class="list">
+                <li>Weekly class listings (see Events)</li>
+                <li>Reading plan ideas</li>
+                <li>Local tutors & study groups</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Wellbeing</h3>
+              <p class="muted">Support for mental health, loneliness, or settling in.</p>
+              <div class="chips">
+                <span class="chip">Confidential</span>
+                <span class="chip">Community-first</span>
+              </div>
+              <ul class="list">
+                <li>Peer support (sangat check-ins)</li>
+                <li>Referral guidance (GP / NHS)</li>
+                <li>Student/worker networks</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>New to London</h3>
+              <p class="muted">Help finding sangat, food, and practical guidance.</p>
+              <div class="chips">
+                <span class="chip">Students</span>
+                <span class="chip">Families</span>
+                <span class="chip">Visitors</span>
+              </div>
+              <ul class="list">
+                <li>How to visit a gurdwara</li>
+                <li>What to bring and etiquette</li>
+                <li>Local WhatsApp groups (by invite)</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="seva" aria-labelledby="seva-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="seva-title">Seva opportunities</h2>
+              <p class="muted">
+                Small consistent seva builds community. Pick something that fits your schedule and skills.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <article class="card">
+              <h3>Langar & hospitality</h3>
+              <p class="muted">Food prep, serving, dishwashing, welcoming visitors.</p>
+              <ul class="list">
+                <li>1–2 hours on weekends</li>
+                <li>Great for families</li>
+                <li>No experience needed</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Community support</h3>
+              <p class="muted">Help elders, new arrivals, students, and anyone isolated.</p>
+              <ul class="list">
+                <li>Buddy check-ins</li>
+                <li>Translation help</li>
+                <li>Transport coordination</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Teaching & mentoring</h3>
+              <p class="muted">Gurmukhi/Punjabi, kirtan, or study circles.</p>
+              <ul class="list">
+                <li>Weekly sessions</li>
+                <li>Beginner-friendly formats</li>
+                <li>Remote options possible</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Digital seva</h3>
+              <p class="muted">Help run this website, design flyers, or manage updates.</p>
+              <ul class="list">
+                <li>Web updates</li>
+                <li>Photo/video editing</li>
+                <li>Event listings & moderation</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="contact-title">Contact</h2>
+              <p class="muted">
+                Send event details, suggest resources, or volunteer. This form stays on your device (demo) unless you
+                connect it to an email/service later.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <form class="card form" data-contact-form>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Your name</span>
+                  <input name="name" autocomplete="name" required placeholder="e.g., Jaspreet Singh" />
+                </label>
+                <label class="field">
+                  <span class="field-label">Email</span>
+                  <input name="email" type="email" autocomplete="email" required placeholder="e.g., jaspreet@email.com" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field-label">Reason</span>
+                <select name="reason" required>
+                  <option value="" selected disabled>Select one…</option>
+                  <option value="event">Add an event</option>
+                  <option value="seva">Volunteer (seva)</option>
+                  <option value="resource">Suggest a resource</option>
+                  <option value="support">Ask for support</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Message</span>
+                <textarea
+                  name="message"
+                  rows="6"
+                  required
+                  placeholder="Share details like date/time, location, audience, contact link…"
+                ></textarea>
+              </label>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Send message</button>
+                <button class="btn btn-ghost" type="reset">Reset</button>
+              </div>
+
+              <p class="fineprint">
+                Tip: to make this “real”, connect it to an email service (Formspree, Netlify Forms) or a small backend.
+              </p>
+            </form>
+
+            <aside class="card">
+              <h3>Newsletter (optional)</h3>
+              <p class="muted">Get a monthly digest of events and seva opportunities. (Demo only.)</p>
+
+              <form class="newsletter" data-newsletter-form>
+                <label class="field">
+                  <span class="field-label">Email</span>
+                  <input name="email" type="email" autocomplete="email" required placeholder="you@email.com" />
+                </label>
+                <button class="btn btn-primary" type="submit">Subscribe</button>
+                <p class="fineprint">No spam. No tracking. Unsubscribe anytime.</p>
+              </form>
+
+              <div class="divider"></div>
+
+              <h3>Community guidelines</h3>
+              <ul class="list">
+                <li>Be respectful and inclusive</li>
+                <li>Verify event details before sharing</li>
+                <li>Avoid posting personal data publicly</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="brand brand--footer">
+            <span class="brand-mark" aria-hidden="true">ੴ</span>
+            <span class="brand-text">
+              <span class="brand-title">Sikh Community London</span>
+              <span class="brand-subtitle">Built with seva in mind</span>
+            </span>
+          </div>
+          <p class="muted footer-note">
+            This is a starter template site. Update the events and gurdwara details to match your community.
+          </p>
+        </div>
+
+        <div class="footer-links" aria-label="Footer links">
+          <a href="./events.html">Events</a>
+          <a href="./resources.html">Resources</a>
+          <a href="./seva.html">Seva</a>
+          <a href="./contact.html">Contact</a>
+        </div>
+
+        <div class="footer-meta">
+          <span class="muted">© <span data-year></span></span>
+          <span class="dot" aria-hidden="true">•</span>
+          <button class="linklike" type="button" data-back-to-top>Back to top</button>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast hidden></div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

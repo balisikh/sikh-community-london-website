@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b3d2e" />
+    <meta
+      name="description"
+      content="Upcoming Sikh community events in London—kirtan, classes, talks, seva, and family programmes."
+    />
+
+    <title>Events • Sikh Community London</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tiro+Gurmukhi:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="Sikh Community London home">
+          <span class="brand-mark" aria-hidden="true">ੴ</span>
+          <span class="brand-text">
+            <span class="brand-title">Sikh Community London</span>
+            <span class="brand-subtitle">Sangat • Seva • Simran</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle__icon" aria-hidden="true"></span>
+          <span class="sr-only">Open menu</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" data-nav>
+          <a href="./index.html">Home</a>
+          <a href="./about.html">About</a>
+          <a href="./events.html" aria-current="page">Events</a>
+          <a href="./gurdwaras.html">Gurdwaras</a>
+          <a href="./resources.html">Resources</a>
+          <a href="./seva.html">Seva</a>
+          <a href="./contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">London events</p>
+            <h1 class="hero-title">
+              Find programmes that fit your <span class="accent">week</span>.
+            </h1>
+            <p class="hero-lede">
+              Filter by type and area, search by keyword, and add events to your calendar.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#events">Browse events</a>
+              <a class="btn btn-ghost" href="./contact.html">Submit an event</a>
+            </div>
+          </div>
+
+          <div class="hero-card" aria-label="Next event card">
+            <div class="card">
+              <p class="card-label">Next event</p>
+              <p class="gurmukhi">ਚੜ੍ਹਦੀ ਕਲਾ</p>
+              <p class="card-note" data-next-event>Loading…</p>
+              <div class="divider"></div>
+              <p class="muted" style="margin: 0">
+                Tip: verify timings on official channels before travelling.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="events" aria-labelledby="events-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="events-title">Upcoming events</h2>
+              <p class="muted">
+                This is a sample list. Edit the `EVENTS` array in `script.js` to match your local programmes.
+              </p>
+            </div>
+
+            <div class="filters" aria-label="Event filters">
+              <label class="field">
+                <span class="field-label">Type</span>
+                <select data-filter-type>
+                  <option value="all">All</option>
+                  <option value="kirtan">Kirtan</option>
+                  <option value="class">Class</option>
+                  <option value="talk">Talk</option>
+                  <option value="seva">Seva</option>
+                  <option value="family">Family</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Area</span>
+                <select data-filter-area>
+                  <option value="all">All</option>
+                  <option value="southall">Southall</option>
+                  <option value="ilford">Ilford</option>
+                  <option value="hounslow">Hounslow</option>
+                  <option value="central">Central</option>
+                  <option value="online">Online</option>
+                </select>
+              </label>
+
+              <label class="field field-grow">
+                <span class="field-label">Search</span>
+                <input data-filter-query type="search" placeholder="Try: kirtan, Punjabi, youth, langar…" />
+              </label>
+            </div>
+          </div>
+
+          <div class="grid" data-events-grid aria-live="polite"></div>
+
+          <div class="empty-state" data-events-empty hidden>
+            <h3>No events match those filters</h3>
+            <p class="muted">Try clearing the search or selecting “All”.</p>
+            <button class="btn btn-ghost" type="button" data-clear-filters>Clear filters</button>
+          </div>
+
+          <div class="callout">
+            <div class="callout-copy">
+              <h3>Submit an event</h3>
+              <p class="muted">Send details and we’ll add it to the list.</p>
+            </div>
+            <a class="btn btn-primary" href="./contact.html">Send event details</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="brand brand--footer">
+            <span class="brand-mark" aria-hidden="true">ੴ</span>
+            <span class="brand-text">
+              <span class="brand-title">Sikh Community London</span>
+              <span class="brand-subtitle">Built with seva in mind</span>
+            </span>
+          </div>
+          <p class="muted footer-note">A starter template site you can customise for your community.</p>
+        </div>
+
+        <div class="footer-links" aria-label="Footer links">
+          <a href="./events.html">Events</a>
+          <a href="./resources.html">Resources</a>
+          <a href="./seva.html">Seva</a>
+          <a href="./contact.html">Contact</a>
+        </div>
+
+        <div class="footer-meta">
+          <span class="muted">© <span data-year></span></span>
+          <span class="dot" aria-hidden="true">•</span>
+          <button class="linklike" type="button" data-back-to-top>Back to top</button>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast hidden></div>
+    <script src="./script.js" defer></script>
+  </body>
+</html>
+

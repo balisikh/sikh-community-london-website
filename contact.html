@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b3d2e" />
+    <meta
+      name="description"
+      content="Contact Sikh Community London—submit events, volunteer for seva, and suggest resources."
+    />
+
+    <title>Contact • Sikh Community London</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tiro+Gurmukhi:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="Sikh Community London home">
+          <span class="brand-mark" aria-hidden="true">ੴ</span>
+          <span class="brand-text">
+            <span class="brand-title">Sikh Community London</span>
+            <span class="brand-subtitle">Sangat • Seva • Simran</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle__icon" aria-hidden="true"></span>
+          <span class="sr-only">Open menu</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" data-nav>
+          <a href="./index.html">Home</a>
+          <a href="./about.html">About</a>
+          <a href="./events.html">Events</a>
+          <a href="./gurdwaras.html">Gurdwaras</a>
+          <a href="./resources.html">Resources</a>
+          <a href="./seva.html">Seva</a>
+          <a href="./contact.html" aria-current="page">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="contact-title">Contact</h2>
+              <p class="muted">
+                Send event details, suggest resources, or volunteer. This form is a demo unless you connect it to a
+                service (see note below).
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <form class="card form" data-contact-form>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Your name</span>
+                  <input name="name" autocomplete="name" required placeholder="e.g., Jaspreet Singh" />
+                </label>
+                <label class="field">
+                  <span class="field-label">Email</span>
+                  <input name="email" type="email" autocomplete="email" required placeholder="e.g., jaspreet@email.com" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field-label">Reason</span>
+                <select name="reason" required>
+                  <option value="" selected disabled>Select one…</option>
+                  <option value="event">Add an event</option>
+                  <option value="seva">Volunteer (seva)</option>
+                  <option value="resource">Suggest a resource</option>
+                  <option value="support">Ask for support</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Message</span>
+                <textarea
+                  name="message"
+                  rows="6"
+                  required
+                  placeholder="Share details like date/time, location, audience, contact link…"
+                ></textarea>
+              </label>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Send message</button>
+                <button class="btn btn-ghost" type="reset">Reset</button>
+              </div>
+
+              <p class="fineprint">
+                Tip: to make this “real”, connect it to Formspree, Netlify Forms, or a small backend endpoint.
+              </p>
+            </form>
+
+            <aside class="card">
+              <h3>Newsletter (optional)</h3>
+              <p class="muted">Get a monthly digest of events and seva opportunities. (Demo only.)</p>
+
+              <form class="newsletter" data-newsletter-form>
+                <label class="field">
+                  <span class="field-label">Email</span>
+                  <input name="email" type="email" autocomplete="email" required placeholder="you@email.com" />
+                </label>
+                <button class="btn btn-primary" type="submit">Subscribe</button>
+                <p class="fineprint">No spam. No tracking. Unsubscribe anytime.</p>
+              </form>
+
+              <div class="divider"></div>
+
+              <h3>Privacy</h3>
+              <p class="muted">Please avoid sharing personal data about others without consent.</p>
+              <div class="event-actions">
+                <a class="btn btn-ghost" href="./privacy.html">Read privacy note</a>
+                <a class="btn btn-ghost" href="./about.html">About</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="brand brand--footer">
+            <span class="brand-mark" aria-hidden="true">ੴ</span>
+            <span class="brand-text">
+              <span class="brand-title">Sikh Community London</span>
+              <span class="brand-subtitle">Built with seva in mind</span>
+            </span>
+          </div>
+          <p class="muted footer-note">A starter template site you can customise for your community.</p>
+        </div>
+
+        <div class="footer-links" aria-label="Footer links">
+          <a href="./events.html">Events</a>
+          <a href="./resources.html">Resources</a>
+          <a href="./seva.html">Seva</a>
+          <a href="./contact.html">Contact</a>
+        </div>
+
+        <div class="footer-meta">
+          <span class="muted">© <span data-year></span></span>
+          <span class="dot" aria-hidden="true">•</span>
+          <button class="linklike" type="button" data-back-to-top>Back to top</button>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast hidden></div>
+    <script src="./script.js" defer></script>
+  </body>
+</html>
+

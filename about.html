@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b3d2e" />
+    <meta
+      name="description"
+      content="About Sikh Community London—our purpose, values, and how to contribute."
+    />
+
+    <title>About • Sikh Community London</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tiro+Gurmukhi:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="Sikh Community London home">
+          <span class="brand-mark" aria-hidden="true">ੴ</span>
+          <span class="brand-text">
+            <span class="brand-title">Sikh Community London</span>
+            <span class="brand-subtitle">Sangat • Seva • Simran</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle__icon" aria-hidden="true"></span>
+          <span class="sr-only">Open menu</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" data-nav>
+          <a href="./index.html">Home</a>
+          <a href="./about.html" aria-current="page">About</a>
+          <a href="./events.html">Events</a>
+          <a href="./gurdwaras.html">Gurdwaras</a>
+          <a href="./resources.html">Resources</a>
+          <a href="./seva.html">Seva</a>
+          <a href="./contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>About this community hub</h2>
+              <p class="muted">
+                A simple London-focused website to help people find events, local support, and seva opportunities.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <article class="card">
+              <h3>Purpose</h3>
+              <p class="muted">
+                Make it easier for anyone in London—students, families, newcomers, and visitors—to connect with sangat
+                and participate in programmes.
+              </p>
+              <ul class="list">
+                <li>Highlight local events and classes</li>
+                <li>Share practical resources and support</li>
+                <li>Encourage regular seva</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Values</h3>
+              <p class="muted">We aim to keep this space welcoming, helpful, and community-first.</p>
+              <ul class="list">
+                <li>Respect and inclusivity</li>
+                <li>Accuracy (verify details before posting)</li>
+                <li>Privacy and safety (avoid personal data)</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="grid grid-2" style="margin-top: 14px">
+            <article class="card">
+              <h3>How to contribute</h3>
+              <p class="muted">You can help even if you’re not technical.</p>
+              <ul class="list">
+                <li>Send event details (date/time, venue/area, audience, contact link)</li>
+                <li>Suggest resources (learning, wellbeing, settling in)</li>
+                <li>Offer seva opportunities (langar, mentoring, digital seva)</li>
+              </ul>
+              <div class="event-actions">
+                <a class="btn btn-primary" href="./contact.html">Send details</a>
+                <a class="btn btn-ghost" href="./seva.html">Seva ideas</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <h3>What’s next</h3>
+              <p class="muted">Optional upgrades if you want a more “real” community platform.</p>
+              <ul class="list">
+                <li>Interactive map with vetted gurdwara list</li>
+                <li>Real contact form delivery (email/service)</li>
+                <li>Admin-friendly event editing (Google Sheet / CMS)</li>
+              </ul>
+              <div class="event-actions">
+                <a class="btn btn-ghost" href="./events.html">View events</a>
+                <a class="btn btn-ghost" href="./privacy.html">Privacy</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="brand brand--footer">
+            <span class="brand-mark" aria-hidden="true">ੴ</span>
+            <span class="brand-text">
+              <span class="brand-title">Sikh Community London</span>
+              <span class="brand-subtitle">Built with seva in mind</span>
+            </span>
+          </div>
+          <p class="muted footer-note">A starter template site you can customise for your community.</p>
+        </div>
+
+        <div class="footer-links" aria-label="Footer links">
+          <a href="./events.html">Events</a>
+          <a href="./resources.html">Resources</a>
+          <a href="./seva.html">Seva</a>
+          <a href="./contact.html">Contact</a>
+        </div>
+
+        <div class="footer-meta">
+          <span class="muted">© <span data-year></span></span>
+          <span class="dot" aria-hidden="true">•</span>
+          <button class="linklike" type="button" data-back-to-top>Back to top</button>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast hidden></div>
+    <script src="./script.js" defer></script>
+  </body>
+</html>
+
