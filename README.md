@@ -33,4 +33,10 @@ Then open `http://localhost:5500` in your browser.
 - `contact.html` — Contact (demo form)
 - `privacy.html` — Privacy Policy
 - `terms.html` — Terms & Conditions
+- `credits.html` — Image credits / licenses
+
+## Images
+
+- Local images live in `assets/images/`
+- If you add/replace images, update `credits.html` to keep attribution correct
 
