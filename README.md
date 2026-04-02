@@ -31,5 +31,6 @@ Then open `http://localhost:5500` in your browser.
 - `resources.html` — Resources
 - `seva.html` — Seva / volunteering
 - `contact.html` — Contact (demo form)
-- `privacy.html` — Privacy note
+- `privacy.html` — Privacy Policy
+- `terms.html` — Terms & Conditions
 
