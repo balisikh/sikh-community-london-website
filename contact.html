@@ -74,6 +74,8 @@
 
           <div class="grid grid-2">
             <form class="card form" data-contact-form>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" />
+              <input type="hidden" name="_subject" value="Sikh Community London — Contact form" />
               <div class="form-row">
                 <label class="field">
                   <span class="field-label">Your name</span>
@@ -122,6 +124,8 @@
               <p class="muted">Get a monthly digest of events and seva opportunities. (Demo only.)</p>
 
               <form class="newsletter" data-newsletter-form>
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" />
+                <input type="hidden" name="_subject" value="Sikh Community London — Newsletter signup" />
                 <label class="field">
                   <span class="field-label">Email</span>
                   <input name="email" type="email" autocomplete="email" required placeholder="you@email.com" />
@@ -176,6 +180,7 @@
     </footer>
 
     <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast hidden></div>
+    <script src="./config.js"></script>
     <script src="./script.js" defer></script>
   </body>
 </html>

@@ -22,6 +22,25 @@ Then open `http://localhost:5500` in your browser.
 - **Styles / colors / layout**: `styles.css`
 - **Events list + filtering**: `script.js` (edit the `EVENTS` array at the top)
 
+## Make forms send emails (Contact + Newsletter)
+
+This site is static, so forms need a form-to-email service. The template supports **Formspree**.
+
+- Create a Formspree account and make 2 forms (Contact + Newsletter)
+- Copy each form’s endpoint URL (looks like `https://formspree.io/f/xxxxxxx`)
+- Open `config.js` and paste the endpoints:
+
+```js
+window.SCL_CONFIG = {
+  forms: {
+    contact: "https://formspree.io/f/xxxxxxx",
+    newsletter: "https://formspree.io/f/yyyyyyy",
+  },
+};
+```
+
+Then refresh the site and submit a test message — you should receive an email.
+
 ## Pages
 
 - `index.html` — Home (one-page overview)

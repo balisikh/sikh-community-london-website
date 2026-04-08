@@ -941,19 +941,60 @@ function setupMobileNav() {
 
 function setupForms() {
   const contact = document.querySelector("[data-contact-form]");
-  contact?.addEventListener("submit", (e) => {
+  contact?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const endpoint = window.SCL_CONFIG?.forms?.contact;
+    if (!endpoint) {
+      showToast("Forms are not configured yet. Add your Formspree endpoint in config.js.", { danger: true });
+      return;
+    }
+
     const fd = new FormData(contact);
-    const reason = fd.get("reason");
-    showToast(`Thanks—your message is ready to send (${reason}). Connect a form backend to deliver it.`);
-    contact.reset();
+    // Simple honeypot
+    if (String(fd.get("_gotcha") ?? "").trim()) return;
+    fd.set("page", location.pathname.split("/").pop() || "index.html");
+    fd.set("lang", getLanguage());
+
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        body: fd,
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) throw new Error("Bad response");
+      showToast("Thanks—message sent.");
+      contact.reset();
+    } catch {
+      showToast("Sorry—couldn’t send right now. Please try again.", { danger: true });
+    }
   });
 
   const newsletter = document.querySelector("[data-newsletter-form]");
-  newsletter?.addEventListener("submit", (e) => {
+  newsletter?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    showToast("Subscribed (demo). You can connect this to Mailchimp/SendGrid later.");
-    newsletter.reset();
+    const endpoint = window.SCL_CONFIG?.forms?.newsletter;
+    if (!endpoint) {
+      showToast("Newsletter is not configured yet. Add your Formspree endpoint in config.js.", { danger: true });
+      return;
+    }
+
+    const fd = new FormData(newsletter);
+    if (String(fd.get("_gotcha") ?? "").trim()) return;
+    fd.set("page", location.pathname.split("/").pop() || "index.html");
+    fd.set("lang", getLanguage());
+
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        body: fd,
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) throw new Error("Bad response");
+      showToast("Thanks—subscribed.");
+      newsletter.reset();
+    } catch {
+      showToast("Sorry—couldn’t subscribe right now. Please try again.", { danger: true });
+    }
   });
 }
 
