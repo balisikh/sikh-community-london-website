@@ -157,6 +157,33 @@ textarea {
   gap: 14px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-toggle {
+  padding: 9px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.lang-toggle__label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.lang-toggle__hint {
+  font-size: 12px;
+  color: var(--faint);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .site-nav a {
   padding: 9px 10px;
   border-radius: 999px;

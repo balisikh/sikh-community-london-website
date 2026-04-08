@@ -6,10 +6,11 @@
     <meta name="theme-color" content="#0b3d2e" />
     <meta
       name="description"
+      data-i18n-meta-content="meta.resources.description"
       content="Resources for the Sikh community in London—learning, wellbeing, and help for newcomers."
     />
 
-    <title>Resources • Sikh Community London</title>
+    <title data-i18n="meta.resources.title">Resources • Sikh Community London</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,31 +22,40 @@
   </head>
 
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n="ui.skipToContent">Skip to content</a>
 
     <header class="site-header" data-header>
       <div class="container header-inner">
-        <a class="brand" href="./index.html" aria-label="Sikh Community London home">
+        <a class="brand" href="./index.html" data-i18n-aria-label="brand.homeAriaLabel" aria-label="Sikh Community London home">
           <span class="brand-mark" aria-hidden="true">ੴ</span>
           <span class="brand-text">
-            <span class="brand-title">Sikh Community London</span>
-            <span class="brand-subtitle">Sangat • Seva • Simran</span>
+            <span class="brand-title" data-i18n="brand.title">Sikh Community London</span>
+            <span class="brand-subtitle" data-i18n="brand.subtitle">Sangat • Seva • Simran</span>
           </span>
         </a>
 
-        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
-          <span class="nav-toggle__icon" aria-hidden="true"></span>
-          <span class="sr-only">Open menu</span>
-        </button>
+        <div class="header-actions">
+          <button class="btn btn-ghost lang-toggle" type="button" data-lang-toggle data-i18n-aria-label="lang.toggleLabel" aria-label="Language">
+            <span class="lang-toggle__label">
+              <span class="lang-toggle__hint" aria-hidden="true" data-i18n="lang.hint">Lang</span>
+              <span data-lang-toggle-label>EN</span>
+            </span>
+          </button>
+
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+            <span class="nav-toggle__icon" aria-hidden="true"></span>
+            <span class="sr-only" data-i18n="ui.openMenu">Open menu</span>
+          </button>
+        </div>
 
         <nav class="site-nav" id="site-nav" data-nav>
-          <a href="./index.html">Home</a>
-          <a href="./about.html">About</a>
-          <a href="./events.html">Events</a>
-          <a href="./gurdwaras.html">Gurdwaras</a>
-          <a href="./resources.html" aria-current="page">Resources</a>
-          <a href="./seva.html">Seva</a>
-          <a href="./contact.html">Contact</a>
+          <a href="./index.html" data-i18n="nav.home">Home</a>
+          <a href="./about.html" data-i18n="nav.about">About</a>
+          <a href="./events.html" data-i18n="nav.events">Events</a>
+          <a href="./gurdwaras.html" data-i18n="nav.gurdwaras">Gurdwaras</a>
+          <a href="./resources.html" aria-current="page" data-i18n="nav.resources">Resources</a>
+          <a href="./seva.html" data-i18n="nav.seva">Seva</a>
+          <a href="./contact.html" data-i18n="nav.contact">Contact</a>
         </nav>
       </div>
     </header>
@@ -55,79 +65,83 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <h2>Resources</h2>
-              <p class="muted">A practical starting point. You can replace these with your preferred community links.</p>
+              <h2 data-i18n="resources.title">Resources</h2>
+              <p class="muted" data-i18n="resources.lede">
+                A practical starting point. You can replace these with your preferred community links.
+              </p>
             </div>
           </div>
 
           <div class="grid grid-3">
             <article class="card">
-              <h3>Learning</h3>
-              <p class="muted">Gurmukhi, Punjabi, kirtan basics, Sikh history.</p>
+              <h3 data-i18n="resources.learning.title">Learning</h3>
+              <p class="muted" data-i18n="resources.learning.desc">Gurmukhi, Punjabi, kirtan basics, Sikh history.</p>
               <div class="chips">
-                <span class="chip">Beginner-friendly</span>
-                <span class="chip">Youth</span>
-                <span class="chip">Adults</span>
+                <span class="chip" data-i18n="chip.beginnerFriendly">Beginner-friendly</span>
+                <span class="chip" data-i18n="chip.youth">Youth</span>
+                <span class="chip" data-i18n="chip.adults">Adults</span>
               </div>
               <ul class="list">
-                <li>Browse classes in the Events page</li>
-                <li>Join a weekly reading circle</li>
-                <li>Find a local tutor (community-run)</li>
+                <li data-i18n="resources.learning.li1">Browse classes in the Events page</li>
+                <li data-i18n="resources.learning.li2">Join a weekly reading circle</li>
+                <li data-i18n="resources.learning.li3">Find a local tutor (community-run)</li>
               </ul>
             </article>
 
             <article class="card">
-              <h3>Wellbeing</h3>
-              <p class="muted">Support for mental health, loneliness, settling in.</p>
+              <h3 data-i18n="resources.wellbeing.title">Wellbeing</h3>
+              <p class="muted" data-i18n="resources.wellbeing.desc">Support for mental health, loneliness, settling in.</p>
               <div class="chips">
-                <span class="chip">Confidential</span>
-                <span class="chip">Community-first</span>
+                <span class="chip" data-i18n="chip.confidential">Confidential</span>
+                <span class="chip" data-i18n="chip.communityFirst">Community-first</span>
               </div>
               <ul class="list">
-                <li>Peer support and check-ins</li>
-                <li>Guidance on NHS / GP pathways</li>
-                <li>Student & worker networks</li>
+                <li data-i18n="resources.wellbeing.li1">Peer support and check-ins</li>
+                <li data-i18n="resources.wellbeing.li2">Guidance on NHS / GP pathways</li>
+                <li data-i18n="resources.wellbeing.li3">Student & worker networks</li>
               </ul>
             </article>
 
             <article class="card">
-              <h3>New to London</h3>
-              <p class="muted">Help finding sangat, food, and practical guidance.</p>
+              <h3 data-i18n="resources.newToLondon.title">New to London</h3>
+              <p class="muted" data-i18n="resources.newToLondon.desc">Help finding sangat, food, and practical guidance.</p>
               <div class="chips">
-                <span class="chip">Students</span>
-                <span class="chip">Families</span>
-                <span class="chip">Visitors</span>
+                <span class="chip" data-i18n="chip.students">Students</span>
+                <span class="chip" data-i18n="chip.families">Families</span>
+                <span class="chip" data-i18n="chip.visitors">Visitors</span>
               </div>
               <ul class="list">
-                <li>How to visit a gurdwara</li>
-                <li>Local groups (by invite)</li>
-                <li>Transport and safety tips</li>
+                <li data-i18n="resources.newToLondon.li1">How to visit a gurdwara</li>
+                <li data-i18n="resources.newToLondon.li2">Local groups (by invite)</li>
+                <li data-i18n="resources.newToLondon.li3">Transport and safety tips</li>
               </ul>
             </article>
           </div>
 
           <div class="grid grid-2" style="margin-top: 14px">
             <article class="card">
-              <h3>Emergency / urgent help</h3>
-              <p class="muted">
+              <h3 data-i18n="resources.emergency.title">Emergency / urgent help</h3>
+              <p class="muted" data-i18n="resources.emergency.desc">
                 If someone is in immediate danger or needs urgent medical help, call emergency services.
               </p>
               <ul class="list">
-                <li>For emergency: call local emergency number</li>
-                <li>For NHS help: use official NHS channels</li>
-                <li>For safeguarding: contact a trusted local organisation</li>
+                <li data-i18n="resources.emergency.li1">For emergency: call local emergency number</li>
+                <li data-i18n="resources.emergency.li2">For NHS help: use official NHS channels</li>
+                <li data-i18n="resources.emergency.li3">For safeguarding: contact a trusted local organisation</li>
               </ul>
-              <p class="fineprint">Replace this section with the specific numbers and policies you want to show.</p>
+              <p class="fineprint" data-i18n="resources.emergency.fineprint">
+                Replace this section with the specific numbers and policies you want to show.
+              </p>
             </article>
 
             <article class="card">
-              <h3>Suggest a resource</h3>
-              <p class="muted">
+              <h3 data-i18n="resources.suggest.title">Suggest a resource</h3>
+              <p class="muted" data-i18n="resources.suggest.desc">
                 Know a great class, support service, or local initiative? Send it and we’ll add it.
               </p>
               <div class="event-actions">
-                <a class="btn btn-primary" href="./contact.html">Suggest a resource</a>
-                <a class="btn btn-ghost" href="./privacy.html">Privacy</a>
+                <a class="btn btn-primary" href="./contact.html" data-i18n="resources.suggest.cta">Suggest a resource</a>
+                <a class="btn btn-ghost" href="./privacy.html" data-i18n="footer.privacy">Privacy</a>
               </div>
             </article>
           </div>
@@ -141,27 +155,27 @@
           <div class="brand brand--footer">
             <span class="brand-mark" aria-hidden="true">ੴ</span>
             <span class="brand-text">
-              <span class="brand-title">Sikh Community London</span>
-              <span class="brand-subtitle">Built with seva in mind</span>
+              <span class="brand-title" data-i18n="brand.title">Sikh Community London</span>
+              <span class="brand-subtitle" data-i18n="footer.builtWithSeva">Built with seva in mind</span>
             </span>
           </div>
-          <p class="muted footer-note">A starter template site you can customise for your community.</p>
+          <p class="muted footer-note" data-i18n="footer.note">A starter template site you can customise for your community.</p>
         </div>
 
         <div class="footer-links" aria-label="Footer links">
-          <a href="./events.html">Events</a>
-          <a href="./resources.html">Resources</a>
-          <a href="./seva.html">Seva</a>
-          <a href="./contact.html">Contact</a>
-          <a href="./privacy.html">Privacy</a>
-          <a href="./terms.html">Terms</a>
-          <a href="./credits.html">Image credits</a>
+          <a href="./events.html" data-i18n="nav.events">Events</a>
+          <a href="./resources.html" data-i18n="nav.resources">Resources</a>
+          <a href="./seva.html" data-i18n="nav.seva">Seva</a>
+          <a href="./contact.html" data-i18n="nav.contact">Contact</a>
+          <a href="./privacy.html" data-i18n="footer.privacy">Privacy</a>
+          <a href="./terms.html" data-i18n="footer.terms">Terms</a>
+          <a href="./credits.html" data-i18n="footer.credits">Image credits</a>
         </div>
 
         <div class="footer-meta">
           <span class="muted">© <span data-year></span></span>
           <span class="dot" aria-hidden="true">•</span>
-          <button class="linklike" type="button" data-back-to-top>Back to top</button>
+          <button class="linklike" type="button" data-back-to-top data-i18n="ui.backToTop">Back to top</button>
         </div>
       </div>
     </footer>

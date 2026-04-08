@@ -6,10 +6,11 @@
     <meta name="theme-color" content="#0b3d2e" />
     <meta
       name="description"
+      data-i18n-meta-content="meta.about.description"
       content="About Sikh Community London—our purpose, values, and how to contribute."
     />
 
-    <title>About • Sikh Community London</title>
+    <title data-i18n="meta.about.title">About • Sikh Community London</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,31 +22,40 @@
   </head>
 
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n="ui.skipToContent">Skip to content</a>
 
     <header class="site-header" data-header>
       <div class="container header-inner">
-        <a class="brand" href="./index.html" aria-label="Sikh Community London home">
+        <a class="brand" href="./index.html" data-i18n-aria-label="brand.homeAriaLabel" aria-label="Sikh Community London home">
           <span class="brand-mark" aria-hidden="true">ੴ</span>
           <span class="brand-text">
-            <span class="brand-title">Sikh Community London</span>
-            <span class="brand-subtitle">Sangat • Seva • Simran</span>
+            <span class="brand-title" data-i18n="brand.title">Sikh Community London</span>
+            <span class="brand-subtitle" data-i18n="brand.subtitle">Sangat • Seva • Simran</span>
           </span>
         </a>
 
-        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
-          <span class="nav-toggle__icon" aria-hidden="true"></span>
-          <span class="sr-only">Open menu</span>
-        </button>
+        <div class="header-actions">
+          <button class="btn btn-ghost lang-toggle" type="button" data-lang-toggle data-i18n-aria-label="lang.toggleLabel" aria-label="Language">
+            <span class="lang-toggle__label">
+              <span class="lang-toggle__hint" aria-hidden="true" data-i18n="lang.hint">Lang</span>
+              <span data-lang-toggle-label>EN</span>
+            </span>
+          </button>
+
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+            <span class="nav-toggle__icon" aria-hidden="true"></span>
+            <span class="sr-only" data-i18n="ui.openMenu">Open menu</span>
+          </button>
+        </div>
 
         <nav class="site-nav" id="site-nav" data-nav>
-          <a href="./index.html">Home</a>
-          <a href="./about.html" aria-current="page">About</a>
-          <a href="./events.html">Events</a>
-          <a href="./gurdwaras.html">Gurdwaras</a>
-          <a href="./resources.html">Resources</a>
-          <a href="./seva.html">Seva</a>
-          <a href="./contact.html">Contact</a>
+          <a href="./index.html" data-i18n="nav.home">Home</a>
+          <a href="./about.html" aria-current="page" data-i18n="nav.about">About</a>
+          <a href="./events.html" data-i18n="nav.events">Events</a>
+          <a href="./gurdwaras.html" data-i18n="nav.gurdwaras">Gurdwaras</a>
+          <a href="./resources.html" data-i18n="nav.resources">Resources</a>
+          <a href="./seva.html" data-i18n="nav.seva">Seva</a>
+          <a href="./contact.html" data-i18n="nav.contact">Contact</a>
         </nav>
       </div>
     </header>
@@ -55,8 +65,8 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <h2>About this community hub</h2>
-              <p class="muted">
+              <h2 data-i18n="about.title">About this community hub</h2>
+              <p class="muted" data-i18n="about.lede">
                 A simple London-focused website to help people find events, local support, and seva opportunities.
               </p>
             </div>
@@ -64,55 +74,55 @@
 
           <div class="grid grid-2">
             <article class="card">
-              <h3>Purpose</h3>
-              <p class="muted">
+              <h3 data-i18n="about.purpose.title">Purpose</h3>
+              <p class="muted" data-i18n="about.purpose.desc">
                 Make it easier for anyone in London—students, families, newcomers, and visitors—to connect with sangat
                 and participate in programmes.
               </p>
               <ul class="list">
-                <li>Highlight local events and classes</li>
-                <li>Share practical resources and support</li>
-                <li>Encourage regular seva</li>
+                <li data-i18n="about.purpose.li1">Highlight local events and classes</li>
+                <li data-i18n="about.purpose.li2">Share practical resources and support</li>
+                <li data-i18n="about.purpose.li3">Encourage regular seva</li>
               </ul>
             </article>
 
             <article class="card">
-              <h3>Values</h3>
-              <p class="muted">We aim to keep this space welcoming, helpful, and community-first.</p>
+              <h3 data-i18n="about.values.title">Values</h3>
+              <p class="muted" data-i18n="about.values.desc">We aim to keep this space welcoming, helpful, and community-first.</p>
               <ul class="list">
-                <li>Respect and inclusivity</li>
-                <li>Accuracy (verify details before posting)</li>
-                <li>Privacy and safety (avoid personal data)</li>
+                <li data-i18n="about.values.li1">Respect and inclusivity</li>
+                <li data-i18n="about.values.li2">Accuracy (verify details before posting)</li>
+                <li data-i18n="about.values.li3">Privacy and safety (avoid personal data)</li>
               </ul>
             </article>
           </div>
 
           <div class="grid grid-2" style="margin-top: 14px">
             <article class="card">
-              <h3>How to contribute</h3>
-              <p class="muted">You can help even if you’re not technical.</p>
+              <h3 data-i18n="about.contribute.title">How to contribute</h3>
+              <p class="muted" data-i18n="about.contribute.desc">You can help even if you’re not technical.</p>
               <ul class="list">
-                <li>Send event details (date/time, venue/area, audience, contact link)</li>
-                <li>Suggest resources (learning, wellbeing, settling in)</li>
-                <li>Offer seva opportunities (langar, mentoring, digital seva)</li>
+                <li data-i18n="about.contribute.li1">Send event details (date/time, venue/area, audience, contact link)</li>
+                <li data-i18n="about.contribute.li2">Suggest resources (learning, wellbeing, settling in)</li>
+                <li data-i18n="about.contribute.li3">Offer seva opportunities (langar, mentoring, digital seva)</li>
               </ul>
               <div class="event-actions">
-                <a class="btn btn-primary" href="./contact.html">Send details</a>
-                <a class="btn btn-ghost" href="./seva.html">Seva ideas</a>
+                <a class="btn btn-primary" href="./contact.html" data-i18n="about.contribute.cta1">Send details</a>
+                <a class="btn btn-ghost" href="./seva.html" data-i18n="about.contribute.cta2">Seva ideas</a>
               </div>
             </article>
 
             <article class="card">
-              <h3>What’s next</h3>
-              <p class="muted">Optional upgrades if you want a more “real” community platform.</p>
+              <h3 data-i18n="about.next.title">What’s next</h3>
+              <p class="muted" data-i18n="about.next.desc">Optional upgrades if you want a more “real” community platform.</p>
               <ul class="list">
-                <li>Interactive map with vetted gurdwara list</li>
-                <li>Real contact form delivery (email/service)</li>
-                <li>Admin-friendly event editing (Google Sheet / CMS)</li>
+                <li data-i18n="about.next.li1">Interactive map with vetted gurdwara list</li>
+                <li data-i18n="about.next.li2">Real contact form delivery (email/service)</li>
+                <li data-i18n="about.next.li3">Admin-friendly event editing (Google Sheet / CMS)</li>
               </ul>
               <div class="event-actions">
-                <a class="btn btn-ghost" href="./events.html">View events</a>
-                <a class="btn btn-ghost" href="./privacy.html">Privacy</a>
+                <a class="btn btn-ghost" href="./events.html" data-i18n="about.next.cta1">View events</a>
+                <a class="btn btn-ghost" href="./privacy.html" data-i18n="footer.privacy">Privacy</a>
               </div>
             </article>
           </div>
@@ -126,27 +136,27 @@
           <div class="brand brand--footer">
             <span class="brand-mark" aria-hidden="true">ੴ</span>
             <span class="brand-text">
-              <span class="brand-title">Sikh Community London</span>
-              <span class="brand-subtitle">Built with seva in mind</span>
+              <span class="brand-title" data-i18n="brand.title">Sikh Community London</span>
+              <span class="brand-subtitle" data-i18n="footer.builtWithSeva">Built with seva in mind</span>
             </span>
           </div>
-          <p class="muted footer-note">A starter template site you can customise for your community.</p>
+          <p class="muted footer-note" data-i18n="footer.note">A starter template site you can customise for your community.</p>
         </div>
 
         <div class="footer-links" aria-label="Footer links">
-          <a href="./events.html">Events</a>
-          <a href="./resources.html">Resources</a>
-          <a href="./seva.html">Seva</a>
-          <a href="./contact.html">Contact</a>
-          <a href="./privacy.html">Privacy</a>
-          <a href="./terms.html">Terms</a>
-          <a href="./credits.html">Image credits</a>
+          <a href="./events.html" data-i18n="nav.events">Events</a>
+          <a href="./resources.html" data-i18n="nav.resources">Resources</a>
+          <a href="./seva.html" data-i18n="nav.seva">Seva</a>
+          <a href="./contact.html" data-i18n="nav.contact">Contact</a>
+          <a href="./privacy.html" data-i18n="footer.privacy">Privacy</a>
+          <a href="./terms.html" data-i18n="footer.terms">Terms</a>
+          <a href="./credits.html" data-i18n="footer.credits">Image credits</a>
         </div>
 
         <div class="footer-meta">
           <span class="muted">© <span data-year></span></span>
           <span class="dot" aria-hidden="true">•</span>
-          <button class="linklike" type="button" data-back-to-top>Back to top</button>
+          <button class="linklike" type="button" data-back-to-top data-i18n="ui.backToTop">Back to top</button>
         </div>
       </div>
     </footer>

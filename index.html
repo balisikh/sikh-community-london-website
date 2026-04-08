@@ -6,10 +6,11 @@
     <meta name="theme-color" content="#0b3d2e" />
     <meta
       name="description"
+      data-i18n-meta-content="meta.index.description"
       content="A community website for the Sikh community in London—events, resources, seva, and getting connected."
     />
 
-    <title>Sikh Community London</title>
+    <title data-i18n="meta.index.title">Sikh Community London</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,31 +22,40 @@
   </head>
 
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n="ui.skipToContent">Skip to content</a>
 
     <header class="site-header" data-header>
       <div class="container header-inner">
-        <a class="brand" href="#top" aria-label="Sikh Community London home">
+        <a class="brand" href="#top" data-i18n-aria-label="brand.homeAriaLabel" aria-label="Sikh Community London home">
           <span class="brand-mark" aria-hidden="true">ੴ</span>
           <span class="brand-text">
-            <span class="brand-title">Sikh Community London</span>
-            <span class="brand-subtitle">Sangat • Seva • Simran</span>
+            <span class="brand-title" data-i18n="brand.title">Sikh Community London</span>
+            <span class="brand-subtitle" data-i18n="brand.subtitle">Sangat • Seva • Simran</span>
           </span>
         </a>
 
-        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
-          <span class="nav-toggle__icon" aria-hidden="true"></span>
-          <span class="sr-only">Open menu</span>
-        </button>
+        <div class="header-actions">
+          <button class="btn btn-ghost lang-toggle" type="button" data-lang-toggle data-i18n-aria-label="lang.toggleLabel" aria-label="Language">
+            <span class="lang-toggle__label">
+              <span class="lang-toggle__hint" aria-hidden="true" data-i18n="lang.hint">Lang</span>
+              <span data-lang-toggle-label>EN</span>
+            </span>
+          </button>
+
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+            <span class="nav-toggle__icon" aria-hidden="true"></span>
+            <span class="sr-only" data-i18n="ui.openMenu">Open menu</span>
+          </button>
+        </div>
 
         <nav class="site-nav" id="site-nav" data-nav>
-          <a href="./index.html">Home</a>
-          <a href="./about.html">About</a>
-          <a href="./events.html">Events</a>
-          <a href="./gurdwaras.html">Gurdwaras</a>
-          <a href="./resources.html">Resources</a>
-          <a href="./seva.html">Seva</a>
-          <a href="./contact.html">Contact</a>
+          <a href="./index.html" data-i18n="nav.home">Home</a>
+          <a href="./about.html" data-i18n="nav.about">About</a>
+          <a href="./events.html" data-i18n="nav.events">Events</a>
+          <a href="./gurdwaras.html" data-i18n="nav.gurdwaras">Gurdwaras</a>
+          <a href="./resources.html" data-i18n="nav.resources">Resources</a>
+          <a href="./seva.html" data-i18n="nav.seva">Seva</a>
+          <a href="./contact.html" data-i18n="nav.contact">Contact</a>
         </nav>
       </div>
     </header>
@@ -54,43 +64,43 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">For the Sikh community in London</p>
-            <h1 class="hero-title">
+            <p class="eyebrow" data-i18n="index.hero.eyebrow">For the Sikh community in London</p>
+            <h1 class="hero-title" data-i18n-html="index.hero.title">
               Find <span class="accent">sangat</span>, discover <span class="accent">seva</span>, and stay connected.
             </h1>
-            <p class="hero-lede">
+            <p class="hero-lede" data-i18n="index.hero.lede">
               A welcoming hub for events, local gurdwaras, resources for families and students, and ways to serve the
               community—together.
             </p>
 
             <div class="hero-cta">
-              <a class="btn btn-primary" href="#events">See upcoming events</a>
-              <a class="btn btn-ghost" href="#seva">Volunteer (Seva)</a>
+              <a class="btn btn-primary" href="#events" data-i18n="index.hero.ctaEvents">See upcoming events</a>
+              <a class="btn btn-ghost" href="#seva" data-i18n="index.hero.ctaSeva">Volunteer (Seva)</a>
             </div>
 
             <div class="hero-highlights" role="list">
               <div class="pill" role="listitem">
-                <span class="pill-k">Weekly</span>
-                <span class="pill-v">programmes & classes</span>
+                <span class="pill-k" data-i18n="index.hero.pill1.k">Weekly</span>
+                <span class="pill-v" data-i18n="index.hero.pill1.v">programmes & classes</span>
               </div>
               <div class="pill" role="listitem">
-                <span class="pill-k">London</span>
-                <span class="pill-v">gurdwaras & support</span>
+                <span class="pill-k" data-i18n="index.hero.pill2.k">London</span>
+                <span class="pill-v" data-i18n="index.hero.pill2.v">gurdwaras & support</span>
               </div>
               <div class="pill" role="listitem">
-                <span class="pill-k">Seva</span>
-                <span class="pill-v">volunteering opportunities</span>
+                <span class="pill-k" data-i18n="index.hero.pill3.k">Seva</span>
+                <span class="pill-v" data-i18n="index.hero.pill3.v">volunteering opportunities</span>
               </div>
             </div>
           </div>
 
-          <div class="hero-card" aria-label="Daily reflection card">
+          <div class="hero-card" data-i18n-aria-label="index.reflection.cardAriaLabel" aria-label="Daily reflection card">
             <div class="card">
-              <p class="card-label">Today’s reflection</p>
+              <p class="card-label" data-i18n="index.reflection.label">Today’s reflection</p>
               <p class="gurmukhi" data-gurbani>
                 ਮਨ ਤੂੰ ਜੋਤਿ ਸਰੂਪੁ ਹੈ ਆਪਣਾ ਮੂਲੁ ਪਛਾਣੁ ॥
               </p>
-              <p class="card-note" data-gurbani-meaning>
+              <p class="card-note" data-gurbani-meaning data-i18n="index.reflection.meaning">
                 Recognise your origin: your mind is of the nature of the Divine Light.
               </p>
 
@@ -98,36 +108,38 @@
 
               <div class="meta">
                 <div class="meta-item">
-                  <span class="meta-k">Next event</span>
+                  <span class="meta-k" data-i18n="index.reflection.nextEventLabel">Next event</span>
                   <span class="meta-v" data-next-event>Loading…</span>
                 </div>
                 <div class="meta-item">
-                  <span class="meta-k">Weather-ready</span>
-                  <span class="meta-v">Bring a scarf & water</span>
+                  <span class="meta-k" data-i18n="index.reflection.weatherLabel">Weather-ready</span>
+                  <span class="meta-v" data-i18n="index.reflection.weatherValue">Bring a scarf & water</span>
                 </div>
               </div>
             </div>
 
             <div class="trust">
-              <p class="trust-title">Built for the community</p>
+              <p class="trust-title" data-i18n="index.trust.title">Built for the community</p>
               <ul class="trust-list">
-                <li>Mobile-friendly, accessible layout</li>
-                <li>Privacy-respecting (no trackers)</li>
-                <li>Easy to extend with new events</li>
+                <li data-i18n="index.trust.li1">Mobile-friendly, accessible layout</li>
+                <li data-i18n="index.trust.li2">Privacy-respecting (no trackers)</li>
+                <li data-i18n="index.trust.li3">Easy to extend with new events</li>
               </ul>
             </div>
 
-            <figure class="card media-card" aria-label="Gurdwara photo">
+            <figure class="card media-card" data-i18n-aria-label="index.media.figureAriaLabel" aria-label="Gurdwara photo">
               <img
                 src="./assets/images/golden-temple.jpg"
+                data-i18n-alt="index.media.imgAlt"
                 alt="Golden Temple (Sri Harmandir Sahib) illuminated at night, reflected in water."
                 loading="lazy"
                 decoding="async"
               />
               <figcaption class="media-caption">
-                <p class="media-title">A moment of serenity</p>
+                <p class="media-title" data-i18n="index.media.title">A moment of serenity</p>
                 <p class="media-note">
-                  Photo is free-licensed. See <a href="./credits.html">image credits</a>.
+                  <span data-i18n="index.media.notePrefix">Photo is free-licensed. See</span>
+                  <a href="./credits.html" data-i18n="footer.credits">image credits</a>.
                 </p>
               </figcaption>
             </figure>
@@ -139,41 +151,41 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <h2 id="events-title">Events in London</h2>
-              <p class="muted">
+              <h2 id="events-title" data-i18n="index.events.title">Events in London</h2>
+              <p class="muted" data-i18n="index.events.lede">
                 Browse upcoming programmes, talks, kirtan, classes, and community gatherings. Use the filters to find
                 what you need.
               </p>
             </div>
 
-            <div class="filters" aria-label="Event filters">
+            <div class="filters" data-i18n-aria-label="events.filters.ariaLabel" aria-label="Event filters">
               <label class="field">
-                <span class="field-label">Type</span>
+                <span class="field-label" data-i18n="events.filters.type">Type</span>
                 <select data-filter-type>
-                  <option value="all">All</option>
-                  <option value="kirtan">Kirtan</option>
-                  <option value="class">Class</option>
-                  <option value="talk">Talk</option>
-                  <option value="seva">Seva</option>
-                  <option value="family">Family</option>
+                  <option value="all" data-i18n="events.filters.all">All</option>
+                  <option value="kirtan" data-i18n="events.filters.kirtan">Kirtan</option>
+                  <option value="class" data-i18n="events.filters.class">Class</option>
+                  <option value="talk" data-i18n="events.filters.talk">Talk</option>
+                  <option value="seva" data-i18n="events.filters.seva">Seva</option>
+                  <option value="family" data-i18n="events.filters.family">Family</option>
                 </select>
               </label>
 
               <label class="field">
-                <span class="field-label">Area</span>
+                <span class="field-label" data-i18n="events.filters.area">Area</span>
                 <select data-filter-area>
-                  <option value="all">All</option>
-                  <option value="southall">Southall</option>
-                  <option value="ilford">Ilford</option>
-                  <option value="hounslow">Hounslow</option>
-                  <option value="central">Central</option>
-                  <option value="online">Online</option>
+                  <option value="all" data-i18n="events.filters.all">All</option>
+                  <option value="southall" data-i18n="events.area.southall">Southall</option>
+                  <option value="ilford" data-i18n="events.area.ilford">Ilford</option>
+                  <option value="hounslow" data-i18n="events.area.hounslow">Hounslow</option>
+                  <option value="central" data-i18n="events.area.central">Central</option>
+                  <option value="online" data-i18n="events.area.online">Online</option>
                 </select>
               </label>
 
               <label class="field field-grow">
-                <span class="field-label">Search</span>
-                <input data-filter-query type="search" placeholder="Try: kirtan, Punjabi, youth, langar…" />
+                <span class="field-label" data-i18n="events.filters.search">Search</span>
+                <input data-filter-query type="search" data-i18n-placeholder="events.filters.searchPlaceholder" placeholder="Try: kirtan, Punjabi, youth, langar…" />
               </label>
             </div>
           </div>
@@ -181,20 +193,20 @@
           <div class="grid" data-events-grid aria-live="polite"></div>
 
           <div class="empty-state" data-events-empty hidden>
-            <h3>No events match those filters</h3>
-            <p class="muted">Try clearing the search or selecting “All”.</p>
-            <button class="btn btn-ghost" type="button" data-clear-filters>Clear filters</button>
+            <h3 data-i18n="events.empty.title">No events match those filters</h3>
+            <p class="muted" data-i18n="events.empty.desc">Try clearing the search or selecting “All”.</p>
+            <button class="btn btn-ghost" type="button" data-clear-filters data-i18n="events.empty.clear">Clear filters</button>
           </div>
 
           <div class="callout">
             <div class="callout-copy">
               <h3>Want to add an event?</h3>
-              <p class="muted">
+              <p class="muted" data-i18n="index.events.callout.desc">
                 This site is meant to be maintained by the community. Share your event details and we’ll add it to the
                 list.
               </p>
             </div>
-            <a class="btn btn-primary" href="#contact">Send event details</a>
+            <a class="btn btn-primary" href="#contact" data-i18n="index.events.callout.cta">Send event details</a>
           </div>
         </div>
       </section>
@@ -203,8 +215,8 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <h2 id="gurdwaras-title">Gurdwaras & Sangat</h2>
-              <p class="muted">
+              <h2 id="gurdwaras-title" data-i18n="index.gurdwaras.title">Gurdwaras & Sangat</h2>
+              <p class="muted" data-i18n="index.gurdwaras.lede">
                 A starter list to help you find a nearby sangat. Please verify timings on official channels before you
                 travel.
               </p>
@@ -213,38 +225,38 @@
 
           <div class="grid grid-3">
             <article class="card place">
-              <h3>Southall</h3>
-              <p class="muted">A major hub for sangat and programmes in West London.</p>
+              <h3 data-i18n="index.gurdwaras.southall.title">Southall</h3>
+              <p class="muted" data-i18n="index.gurdwaras.southall.desc">A major hub for sangat and programmes in West London.</p>
               <ul class="list">
-                <li>Daily divan & kirtan (varies by gurdwara)</li>
-                <li>Punjabi/Gurmukhi classes (seasonal)</li>
-                <li>Langar & seva opportunities</li>
+                <li data-i18n="index.gurdwaras.southall.li1">Daily divan & kirtan (varies by gurdwara)</li>
+                <li data-i18n="index.gurdwaras.southall.li2">Punjabi/Gurmukhi classes (seasonal)</li>
+                <li data-i18n="index.gurdwaras.southall.li3">Langar & seva opportunities</li>
               </ul>
             </article>
 
             <article class="card place">
-              <h3>Ilford</h3>
-              <p class="muted">A strong East London community with family programmes.</p>
+              <h3 data-i18n="index.gurdwaras.ilford.title">Ilford</h3>
+              <p class="muted" data-i18n="index.gurdwaras.ilford.desc">A strong East London community with family programmes.</p>
               <ul class="list">
-                <li>Youth activities</li>
-                <li>Community support and seva</li>
-                <li>Weekend programmes</li>
+                <li data-i18n="index.gurdwaras.ilford.li1">Youth activities</li>
+                <li data-i18n="index.gurdwaras.ilford.li2">Community support and seva</li>
+                <li data-i18n="index.gurdwaras.ilford.li3">Weekend programmes</li>
               </ul>
             </article>
 
             <article class="card place">
-              <h3>Central London</h3>
-              <p class="muted">Helpful for students and workers commuting into the city.</p>
+              <h3 data-i18n="index.gurdwaras.central.title">Central London</h3>
+              <p class="muted" data-i18n="index.gurdwaras.central.desc">Helpful for students and workers commuting into the city.</p>
               <ul class="list">
-                <li>Pop-up meetups and talks</li>
-                <li>Student support networks</li>
-                <li>Online options when travel is hard</li>
+                <li data-i18n="index.gurdwaras.central.li1">Pop-up meetups and talks</li>
+                <li data-i18n="index.gurdwaras.central.li2">Student support networks</li>
+                <li data-i18n="index.gurdwaras.central.li3">Online options when travel is hard</li>
               </ul>
             </article>
           </div>
 
           <div class="note">
-            <p>
+            <p data-i18n="index.gurdwaras.note">
               If you’d like, I can also add a proper interactive map and a vetted list of specific gurdwaras (names,
               addresses, websites) once you provide the details you want included.
             </p>
@@ -256,53 +268,53 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <h2 id="resources-title">Resources</h2>
-              <p class="muted">Quick links for learning, wellbeing, and getting support in London.</p>
+              <h2 id="resources-title" data-i18n="index.resources.title">Resources</h2>
+              <p class="muted" data-i18n="index.resources.lede">Quick links for learning, wellbeing, and getting support in London.</p>
             </div>
           </div>
 
           <div class="grid grid-3">
             <article class="card">
-              <h3>Learning</h3>
-              <p class="muted">Gurmukhi, Punjabi, kirtan basics, and Sikh history.</p>
+              <h3 data-i18n="resources.learning.title">Learning</h3>
+              <p class="muted" data-i18n="index.resources.learning.desc">Gurmukhi, Punjabi, kirtan basics, and Sikh history.</p>
               <div class="chips">
-                <span class="chip">Beginner-friendly</span>
-                <span class="chip">Youth</span>
-                <span class="chip">Adults</span>
+                <span class="chip" data-i18n="chip.beginnerFriendly">Beginner-friendly</span>
+                <span class="chip" data-i18n="chip.youth">Youth</span>
+                <span class="chip" data-i18n="chip.adults">Adults</span>
               </div>
               <ul class="list">
-                <li>Weekly class listings (see Events)</li>
-                <li>Reading plan ideas</li>
-                <li>Local tutors & study groups</li>
+                <li data-i18n="index.resources.learning.li1">Weekly class listings (see Events)</li>
+                <li data-i18n="index.resources.learning.li2">Reading plan ideas</li>
+                <li data-i18n="index.resources.learning.li3">Local tutors & study groups</li>
               </ul>
             </article>
 
             <article class="card">
-              <h3>Wellbeing</h3>
-              <p class="muted">Support for mental health, loneliness, or settling in.</p>
+              <h3 data-i18n="resources.wellbeing.title">Wellbeing</h3>
+              <p class="muted" data-i18n="index.resources.wellbeing.desc">Support for mental health, loneliness, or settling in.</p>
               <div class="chips">
-                <span class="chip">Confidential</span>
-                <span class="chip">Community-first</span>
+                <span class="chip" data-i18n="chip.confidential">Confidential</span>
+                <span class="chip" data-i18n="chip.communityFirst">Community-first</span>
               </div>
               <ul class="list">
-                <li>Peer support (sangat check-ins)</li>
-                <li>Referral guidance (GP / NHS)</li>
-                <li>Student/worker networks</li>
+                <li data-i18n="index.resources.wellbeing.li1">Peer support (sangat check-ins)</li>
+                <li data-i18n="index.resources.wellbeing.li2">Referral guidance (GP / NHS)</li>
+                <li data-i18n="index.resources.wellbeing.li3">Student/worker networks</li>
               </ul>
             </article>
 
             <article class="card">
-              <h3>New to London</h3>
-              <p class="muted">Help finding sangat, food, and practical guidance.</p>
+              <h3 data-i18n="resources.newToLondon.title">New to London</h3>
+              <p class="muted" data-i18n="resources.newToLondon.desc">Help finding sangat, food, and practical guidance.</p>
               <div class="chips">
-                <span class="chip">Students</span>
-                <span class="chip">Families</span>
-                <span class="chip">Visitors</span>
+                <span class="chip" data-i18n="chip.students">Students</span>
+                <span class="chip" data-i18n="chip.families">Families</span>
+                <span class="chip" data-i18n="chip.visitors">Visitors</span>
               </div>
               <ul class="list">
-                <li>How to visit a gurdwara</li>
-                <li>What to bring and etiquette</li>
-                <li>Local WhatsApp groups (by invite)</li>
+                <li data-i18n="resources.newToLondon.li1">How to visit a gurdwara</li>
+                <li data-i18n="index.resources.newToLondon.li2">What to bring and etiquette</li>
+                <li data-i18n="index.resources.newToLondon.li3">Local WhatsApp groups (by invite)</li>
               </ul>
             </article>
           </div>
@@ -313,8 +325,8 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <h2 id="seva-title">Seva opportunities</h2>
-              <p class="muted">
+              <h2 id="seva-title" data-i18n="index.seva.title">Seva opportunities</h2>
+              <p class="muted" data-i18n="index.seva.lede">
                 Small consistent seva builds community. Pick something that fits your schedule and skills.
               </p>
             </div>
@@ -322,42 +334,42 @@
 
           <div class="grid grid-2">
             <article class="card">
-              <h3>Langar & hospitality</h3>
-              <p class="muted">Food prep, serving, dishwashing, welcoming visitors.</p>
+              <h3 data-i18n="seva.langar.title">Langar & hospitality</h3>
+              <p class="muted" data-i18n="seva.langar.desc">Food prep, serving, dishwashing, welcoming visitors.</p>
               <ul class="list">
-                <li>1–2 hours on weekends</li>
-                <li>Great for families</li>
-                <li>No experience needed</li>
+                <li data-i18n="seva.langar.li1">1–2 hours on weekends</li>
+                <li data-i18n="seva.langar.li2">Great for families</li>
+                <li data-i18n="seva.langar.li3">No experience needed</li>
               </ul>
             </article>
 
             <article class="card">
-              <h3>Community support</h3>
-              <p class="muted">Help elders, new arrivals, students, and anyone isolated.</p>
+              <h3 data-i18n="seva.support.title">Community support</h3>
+              <p class="muted" data-i18n="seva.support.desc">Help elders, new arrivals, students, and anyone isolated.</p>
               <ul class="list">
-                <li>Buddy check-ins</li>
-                <li>Translation help</li>
-                <li>Transport coordination</li>
+                <li data-i18n="seva.support.li1">Buddy check-ins</li>
+                <li data-i18n="seva.support.li2">Translation help</li>
+                <li data-i18n="seva.support.li3">Transport coordination</li>
               </ul>
             </article>
 
             <article class="card">
-              <h3>Teaching & mentoring</h3>
-              <p class="muted">Gurmukhi/Punjabi, kirtan, or study circles.</p>
+              <h3 data-i18n="seva.teaching.title">Teaching & mentoring</h3>
+              <p class="muted" data-i18n="seva.teaching.desc">Gurmukhi/Punjabi, kirtan, or study circles.</p>
               <ul class="list">
-                <li>Weekly sessions</li>
-                <li>Beginner-friendly formats</li>
-                <li>Remote options possible</li>
+                <li data-i18n="seva.teaching.li1">Weekly sessions</li>
+                <li data-i18n="seva.teaching.li2">Beginner-friendly formats</li>
+                <li data-i18n="seva.teaching.li3">Remote options possible</li>
               </ul>
             </article>
 
             <article class="card">
-              <h3>Digital seva</h3>
-              <p class="muted">Help run this website, design flyers, or manage updates.</p>
+              <h3 data-i18n="seva.digital.title">Digital seva</h3>
+              <p class="muted" data-i18n="seva.digital.desc">Help run this website, design flyers, or manage updates.</p>
               <ul class="list">
-                <li>Web updates</li>
-                <li>Photo/video editing</li>
-                <li>Event listings & moderation</li>
+                <li data-i18n="seva.digital.li1">Web updates</li>
+                <li data-i18n="seva.digital.li2">Photo/video editing</li>
+                <li data-i18n="seva.digital.li3">Event listings & moderation</li>
               </ul>
             </article>
           </div>
@@ -368,8 +380,8 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <h2 id="contact-title">Contact</h2>
-              <p class="muted">
+              <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+              <p class="muted" data-i18n="index.contact.lede">
                 Send event details, suggest resources, or volunteer. This form stays on your device (demo) unless you
                 connect it to an email/service later.
               </p>
@@ -380,67 +392,68 @@
             <form class="card form" data-contact-form>
               <div class="form-row">
                 <label class="field">
-                  <span class="field-label">Your name</span>
-                  <input name="name" autocomplete="name" required placeholder="e.g., Jaspreet Singh" />
+                  <span class="field-label" data-i18n="contact.form.name">Your name</span>
+                  <input name="name" autocomplete="name" required data-i18n-placeholder="contact.form.namePlaceholder" placeholder="e.g., Jaspreet Singh" />
                 </label>
                 <label class="field">
-                  <span class="field-label">Email</span>
-                  <input name="email" type="email" autocomplete="email" required placeholder="e.g., jaspreet@email.com" />
+                  <span class="field-label" data-i18n="contact.form.email">Email</span>
+                  <input name="email" type="email" autocomplete="email" required data-i18n-placeholder="contact.form.emailPlaceholder" placeholder="e.g., jaspreet@email.com" />
                 </label>
               </div>
 
               <label class="field">
-                <span class="field-label">Reason</span>
+                <span class="field-label" data-i18n="contact.form.reason">Reason</span>
                 <select name="reason" required>
-                  <option value="" selected disabled>Select one…</option>
-                  <option value="event">Add an event</option>
-                  <option value="seva">Volunteer (seva)</option>
-                  <option value="resource">Suggest a resource</option>
-                  <option value="support">Ask for support</option>
-                  <option value="other">Other</option>
+                  <option value="" selected disabled data-i18n="contact.form.reasonPlaceholder">Select one…</option>
+                  <option value="event" data-i18n="contact.form.reason.event">Add an event</option>
+                  <option value="seva" data-i18n="contact.form.reason.seva">Volunteer (seva)</option>
+                  <option value="resource" data-i18n="contact.form.reason.resource">Suggest a resource</option>
+                  <option value="support" data-i18n="contact.form.reason.support">Ask for support</option>
+                  <option value="other" data-i18n="contact.form.reason.other">Other</option>
                 </select>
               </label>
 
               <label class="field">
-                <span class="field-label">Message</span>
+                <span class="field-label" data-i18n="contact.form.message">Message</span>
                 <textarea
                   name="message"
                   rows="6"
                   required
+                  data-i18n-placeholder="contact.form.messagePlaceholder"
                   placeholder="Share details like date/time, location, audience, contact link…"
                 ></textarea>
               </label>
 
               <div class="form-actions">
-                <button class="btn btn-primary" type="submit">Send message</button>
-                <button class="btn btn-ghost" type="reset">Reset</button>
+                <button class="btn btn-primary" type="submit" data-i18n="contact.form.send">Send message</button>
+                <button class="btn btn-ghost" type="reset" data-i18n="contact.form.reset">Reset</button>
               </div>
 
-              <p class="fineprint">
+              <p class="fineprint" data-i18n="contact.form.tip">
                 Tip: to make this “real”, connect it to an email service (Formspree, Netlify Forms) or a small backend.
               </p>
             </form>
 
             <aside class="card">
-              <h3>Newsletter (optional)</h3>
-              <p class="muted">Get a monthly digest of events and seva opportunities. (Demo only.)</p>
+              <h3 data-i18n="contact.newsletter.title">Newsletter (optional)</h3>
+              <p class="muted" data-i18n="contact.newsletter.desc">Get a monthly digest of events and seva opportunities. (Demo only.)</p>
 
               <form class="newsletter" data-newsletter-form>
                 <label class="field">
                   <span class="field-label">Email</span>
-                  <input name="email" type="email" autocomplete="email" required placeholder="you@email.com" />
+                  <input name="email" type="email" autocomplete="email" required data-i18n-placeholder="contact.newsletter.emailPlaceholder" placeholder="you@email.com" />
                 </label>
-                <button class="btn btn-primary" type="submit">Subscribe</button>
-                <p class="fineprint">No spam. No tracking. Unsubscribe anytime.</p>
+                <button class="btn btn-primary" type="submit" data-i18n="contact.newsletter.subscribe">Subscribe</button>
+                <p class="fineprint" data-i18n="contact.newsletter.fineprint">No spam. No tracking. Unsubscribe anytime.</p>
               </form>
 
               <div class="divider"></div>
 
-              <h3>Community guidelines</h3>
+              <h3 data-i18n="contact.guidelines.title">Community guidelines</h3>
               <ul class="list">
-                <li>Be respectful and inclusive</li>
-                <li>Verify event details before sharing</li>
-                <li>Avoid posting personal data publicly</li>
+                <li data-i18n="contact.guidelines.li1">Be respectful and inclusive</li>
+                <li data-i18n="contact.guidelines.li2">Verify event details before sharing</li>
+                <li data-i18n="contact.guidelines.li3">Avoid posting personal data publicly</li>
               </ul>
             </aside>
           </div>
@@ -454,29 +467,29 @@
           <div class="brand brand--footer">
             <span class="brand-mark" aria-hidden="true">ੴ</span>
             <span class="brand-text">
-              <span class="brand-title">Sikh Community London</span>
-              <span class="brand-subtitle">Built with seva in mind</span>
+              <span class="brand-title" data-i18n="brand.title">Sikh Community London</span>
+              <span class="brand-subtitle" data-i18n="footer.builtWithSeva">Built with seva in mind</span>
             </span>
           </div>
-          <p class="muted footer-note">
+          <p class="muted footer-note" data-i18n="index.footer.note">
             This is a starter template site. Update the events and gurdwara details to match your community.
           </p>
         </div>
 
         <div class="footer-links" aria-label="Footer links">
-          <a href="./events.html">Events</a>
-          <a href="./resources.html">Resources</a>
-          <a href="./seva.html">Seva</a>
-          <a href="./contact.html">Contact</a>
-          <a href="./privacy.html">Privacy</a>
-          <a href="./terms.html">Terms</a>
-          <a href="./credits.html">Image credits</a>
+          <a href="./events.html" data-i18n="nav.events">Events</a>
+          <a href="./resources.html" data-i18n="nav.resources">Resources</a>
+          <a href="./seva.html" data-i18n="nav.seva">Seva</a>
+          <a href="./contact.html" data-i18n="nav.contact">Contact</a>
+          <a href="./privacy.html" data-i18n="footer.privacy">Privacy</a>
+          <a href="./terms.html" data-i18n="footer.terms">Terms</a>
+          <a href="./credits.html" data-i18n="footer.credits">Image credits</a>
         </div>
 
         <div class="footer-meta">
           <span class="muted">© <span data-year></span></span>
           <span class="dot" aria-hidden="true">•</span>
-          <button class="linklike" type="button" data-back-to-top>Back to top</button>
+          <button class="linklike" type="button" data-back-to-top data-i18n="ui.backToTop">Back to top</button>
         </div>
       </div>
     </footer>
