@@ -312,6 +312,20 @@ const I18N = {
     "about.next.li2": "Real contact form delivery (email/service)",
     "about.next.li3": "Admin-friendly event editing (Google Sheet / CMS)",
     "about.next.cta1": "View events",
+
+    "forms.contact.sending": "Sending…",
+    "forms.contact.success": "Thanks—your message has been sent.",
+    "forms.contact.invalid": "Please fix the highlighted fields and try again.",
+    "forms.newsletter.sending": "Subscribing…",
+    "forms.newsletter.success": "Thanks—you’re subscribed.",
+    "forms.newsletter.invalid": "Please enter a valid email address.",
+    "forms.error.notConfigured": "Forms are not configured yet. Add your Formspree endpoint in config.js.",
+    "forms.error.sendFailed": "Sorry—couldn’t send right now. Please try again.",
+    "forms.error.timeout": "That’s taking too long. Please check your connection and try again.",
+    "forms.error.name": "Please enter your name.",
+    "forms.error.email": "Please enter a valid email address.",
+    "forms.error.reason": "Please select a reason.",
+    "forms.error.message": "Please enter a message (at least 10 characters).",
   },
   pa: {
     "lang.english": "English",
@@ -561,6 +575,20 @@ const I18N = {
     "about.next.li2": "ਅਸਲੀ ਕਾਂਟੈਕਟ ਫਾਰਮ ਡਿਲਿਵਰੀ (ਈਮੇਲ/ਸੇਵਾ)",
     "about.next.li3": "ਐਡਮਿਨ-ਫ੍ਰੈਂਡਲੀ ਇਵੈਂਟ ਐਡਿਟਿੰਗ (Google Sheet / CMS)",
     "about.next.cta1": "ਕਾਰਜਕ੍ਰਮ ਵੇਖੋ",
+
+    "forms.contact.sending": "ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ…",
+    "forms.contact.success": "ਧੰਨਵਾਦ—ਤੁਹਾਡਾ ਸੁਨੇਹਾ ਭੇਜ ਦਿੱਤਾ ਗਿਆ ਹੈ।",
+    "forms.contact.invalid": "ਕਿਰਪਾ ਕਰਕੇ ਹਾਈਲਾਈਟ ਕੀਤੇ ਖੇਤਰ ਠੀਕ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "forms.newsletter.sending": "ਸਬਸਕ੍ਰਾਈਬ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…",
+    "forms.newsletter.success": "ਧੰਨਵਾਦ—ਤੁਸੀਂ ਸਬਸਕ੍ਰਾਈਬ ਹੋ ਗਏ ਹੋ।",
+    "forms.newsletter.invalid": "ਕਿਰਪਾ ਕਰਕੇ ਵੈਧ ਈਮੇਲ ਪਤਾ ਭਰੋ।",
+    "forms.error.notConfigured": "ਫਾਰਮ ਹਾਲੇ ਕਨਫਿਗਰ ਨਹੀਂ ਹਨ। `config.js` ਵਿੱਚ ਆਪਣਾ Formspree ਐਂਡਪੋਇੰਟ ਜੋੜੋ।",
+    "forms.error.sendFailed": "ਮਾਫ਼ ਕਰਨਾ—ਹੁਣੇ ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "forms.error.timeout": "ਇਹ ਬਹੁਤ ਸਮਾਂ ਲੈ ਰਿਹਾ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "forms.error.name": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਨਾਂ ਭਰੋ।",
+    "forms.error.email": "ਕਿਰਪਾ ਕਰਕੇ ਵੈਧ ਈਮੇਲ ਪਤਾ ਭਰੋ।",
+    "forms.error.reason": "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਕਾਰਨ ਚੁਣੋ।",
+    "forms.error.message": "ਕਿਰਪਾ ਕਰਕੇ ਸੁਨੇਹਾ ਭਰੋ (ਘੱਟੋ-ਘੱਟ 10 ਅੱਖਰ)।",
   },
 };
 
@@ -941,59 +969,217 @@ function setupMobileNav() {
 
 function setupForms() {
   const contact = document.querySelector("[data-contact-form]");
-  contact?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const endpoint = window.SCL_CONFIG?.forms?.contact;
-    if (!endpoint) {
-      showToast("Forms are not configured yet. Add your Formspree endpoint in config.js.", { danger: true });
+  if (contact instanceof HTMLFormElement) {
+    enhanceForm(contact, {
+      endpoint: () => window.SCL_CONFIG?.forms?.contact,
+      kind: "contact",
+      successMessage: () => t("forms.contact.success"),
+      sendingMessage: () => t("forms.contact.sending"),
+      invalidMessage: () => t("forms.contact.invalid"),
+    });
+  }
+
+  const newsletter = document.querySelector("[data-newsletter-form]");
+  if (newsletter instanceof HTMLFormElement) {
+    enhanceForm(newsletter, {
+      endpoint: () => window.SCL_CONFIG?.forms?.newsletter,
+      kind: "newsletter",
+      successMessage: () => t("forms.newsletter.success"),
+      sendingMessage: () => t("forms.newsletter.sending"),
+      invalidMessage: () => t("forms.newsletter.invalid"),
+    });
+  }
+}
+
+function enhanceForm(form, { endpoint, kind, successMessage, sendingMessage, invalidMessage }) {
+  const statusEl = form.querySelector("[data-form-status]");
+  const submitBtn = form.querySelector("button[type='submit'][data-submit-label]") ?? form.querySelector("button[type='submit']");
+  const defaultSubmitLabel = submitBtn?.textContent ?? "";
+
+  const setStatus = (message, { variant = "info" } = {}) => {
+    if (!(statusEl instanceof HTMLElement)) {
+      if (variant === "danger") showToast(message, { danger: true });
+      else showToast(message);
       return;
     }
+    statusEl.hidden = !message;
+    statusEl.textContent = message || "";
+    statusEl.dataset.variant = variant;
+  };
 
-    const fd = new FormData(contact);
-    // Simple honeypot
-    if (String(fd.get("_gotcha") ?? "").trim()) return;
-    fd.set("page", location.pathname.split("/").pop() || "index.html");
-    fd.set("lang", getLanguage());
+  const setSubmitting = (isSubmitting) => {
+    if (submitBtn instanceof HTMLButtonElement) {
+      submitBtn.disabled = isSubmitting;
+      submitBtn.setAttribute("aria-busy", isSubmitting ? "true" : "false");
+      if (isSubmitting) submitBtn.textContent = sendingMessage();
+      else submitBtn.textContent = defaultSubmitLabel;
+    }
+    for (const el of form.querySelectorAll("input,select,textarea,button")) {
+      if (el === submitBtn) continue;
+      if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement || el instanceof HTMLButtonElement) {
+        el.disabled = isSubmitting;
+      }
+    }
+  };
 
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        body: fd,
-        headers: { Accept: "application/json" },
-      });
-      if (!res.ok) throw new Error("Bad response");
-      showToast("Thanks—message sent.");
-      contact.reset();
-    } catch {
-      showToast("Sorry—couldn’t send right now. Please try again.", { danger: true });
+  const clearErrors = () => {
+    for (const el of form.querySelectorAll("[aria-invalid='true']")) el.setAttribute("aria-invalid", "false");
+    for (const err of form.querySelectorAll("[data-field-error-for]")) {
+      if (!(err instanceof HTMLElement)) continue;
+      err.hidden = true;
+      err.textContent = "";
+    }
+  };
+
+  const setFieldError = (name, message) => {
+    const control =
+      form.querySelector(`[name="${CSS.escape(name)}"]`) ??
+      form.querySelector(`[name="${CSS.escape(name)}[]"]`);
+    if (control instanceof HTMLElement) control.setAttribute("aria-invalid", "true");
+
+    const err = form.querySelector(`[data-field-error-for="${CSS.escape(name)}"]`);
+    if (err instanceof HTMLElement) {
+      err.hidden = !message;
+      err.textContent = message || "";
+    }
+  };
+
+  const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value).trim());
+
+  const validate = () => {
+    clearErrors();
+    setStatus("", {});
+
+    const fd = new FormData(form);
+    // Honeypot
+    if (String(fd.get("_gotcha") ?? "").trim()) return { ok: false, silent: true, fd };
+
+    const errors = [];
+    if (kind === "contact") {
+      const name = String(fd.get("name") ?? "").trim();
+      const email = String(fd.get("email") ?? "").trim();
+      const reason = String(fd.get("reason") ?? "").trim();
+      const message = String(fd.get("message") ?? "").trim();
+
+      if (name.length < 2) {
+        setFieldError("name", t("forms.error.name"));
+        errors.push("name");
+      }
+      if (!isEmail(email)) {
+        setFieldError("email", t("forms.error.email"));
+        errors.push("email");
+      }
+      if (!reason) {
+        setFieldError("reason", t("forms.error.reason"));
+        errors.push("reason");
+      }
+      if (message.length < 10) {
+        setFieldError("message", t("forms.error.message"));
+        errors.push("message");
+      }
+    } else if (kind === "newsletter") {
+      const email = String(fd.get("email") ?? "").trim();
+      if (!isEmail(email)) {
+        setFieldError("email", t("forms.error.email"));
+        errors.push("email");
+      }
+    }
+
+    if (errors.length) return { ok: false, silent: false, fd };
+    return { ok: true, silent: false, fd };
+  };
+
+  const handleReset = () => {
+    clearErrors();
+    setStatus("", {});
+  };
+
+  form.addEventListener("reset", handleReset);
+
+  // Clear error as user edits fields
+  form.addEventListener("input", (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+    if (!target.name) return;
+    if (target.getAttribute("aria-invalid") === "true") {
+      target.setAttribute("aria-invalid", "false");
+      const err = form.querySelector(`[data-field-error-for="${CSS.escape(target.name)}"]`);
+      if (err instanceof HTMLElement) {
+        err.hidden = true;
+        err.textContent = "";
+      }
     }
   });
 
-  const newsletter = document.querySelector("[data-newsletter-form]");
-  newsletter?.addEventListener("submit", async (e) => {
+  form.addEventListener("change", (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLSelectElement)) return;
+    if (!target.name) return;
+    if (target.getAttribute("aria-invalid") === "true") {
+      target.setAttribute("aria-invalid", "false");
+      const err = form.querySelector(`[data-field-error-for="${CSS.escape(target.name)}"]`);
+      if (err instanceof HTMLElement) {
+        err.hidden = true;
+        err.textContent = "";
+      }
+    }
+  });
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const endpoint = window.SCL_CONFIG?.forms?.newsletter;
-    if (!endpoint) {
-      showToast("Newsletter is not configured yet. Add your Formspree endpoint in config.js.", { danger: true });
+
+    const ep = endpoint?.();
+    if (!ep) {
+      setStatus(t("forms.error.notConfigured"), { variant: "danger" });
       return;
     }
 
-    const fd = new FormData(newsletter);
-    if (String(fd.get("_gotcha") ?? "").trim()) return;
+    const v = validate();
+    if (!v.ok) {
+      if (!v.silent) setStatus(invalidMessage(), { variant: "danger" });
+      return;
+    }
+
+    const fd = v.fd;
     fd.set("page", location.pathname.split("/").pop() || "index.html");
     fd.set("lang", getLanguage());
 
+    setSubmitting(true);
+    setStatus(sendingMessage(), { variant: "info" });
+
+    const controller = new AbortController();
+    const tmr = window.setTimeout(() => controller.abort(), 12_000);
+
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(ep, {
         method: "POST",
         body: fd,
         headers: { Accept: "application/json" },
+        signal: controller.signal,
       });
-      if (!res.ok) throw new Error("Bad response");
-      showToast("Thanks—subscribed.");
-      newsletter.reset();
-    } catch {
-      showToast("Sorry—couldn’t subscribe right now. Please try again.", { danger: true });
+
+      let json;
+      try {
+        json = await res.json();
+      } catch {
+        json = null;
+      }
+
+      if (!res.ok) {
+        const formspreeErrors = Array.isArray(json?.errors) ? json.errors : [];
+        const msg = formspreeErrors.map((x) => x?.message).filter(Boolean).join(" ") || t("forms.error.sendFailed");
+        setStatus(msg, { variant: "danger" });
+        return;
+      }
+
+      form.reset();
+      setStatus(successMessage(), { variant: "success" });
+    } catch (err) {
+      const isAbort = err?.name === "AbortError";
+      setStatus(isAbort ? t("forms.error.timeout") : t("forms.error.sendFailed"), { variant: "danger" });
+    } finally {
+      window.clearTimeout(tmr);
+      setSubmitting(false);
     }
   });
 }

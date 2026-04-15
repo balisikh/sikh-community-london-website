@@ -74,16 +74,19 @@
 
           <div class="grid grid-2">
             <form class="card form" data-contact-form>
+              <p class="form-status" data-form-status role="status" aria-live="polite" aria-atomic="true" hidden></p>
               <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" />
               <input type="hidden" name="_subject" value="Sikh Community London — Contact form" />
               <div class="form-row">
                 <label class="field">
                   <span class="field-label">Your name</span>
                   <input name="name" autocomplete="name" required placeholder="e.g., Jaspreet Singh" />
+                  <p class="field-error" data-field-error-for="name" hidden></p>
                 </label>
                 <label class="field">
                   <span class="field-label">Email</span>
                   <input name="email" type="email" autocomplete="email" required placeholder="e.g., jaspreet@email.com" />
+                  <p class="field-error" data-field-error-for="email" hidden></p>
                 </label>
               </div>
 
@@ -97,6 +100,7 @@
                   <option value="support">Ask for support</option>
                   <option value="other">Other</option>
                 </select>
+                <p class="field-error" data-field-error-for="reason" hidden></p>
               </label>
 
               <label class="field">
@@ -107,10 +111,11 @@
                   required
                   placeholder="Share details like date/time, location, audience, contact link…"
                 ></textarea>
+                <p class="field-error" data-field-error-for="message" hidden></p>
               </label>
 
               <div class="form-actions">
-                <button class="btn btn-primary" type="submit">Send message</button>
+                <button class="btn btn-primary" type="submit" data-submit-label>Send message</button>
                 <button class="btn btn-ghost" type="reset">Reset</button>
               </div>
 
@@ -124,13 +129,15 @@
               <p class="muted">Get a monthly digest of events and seva opportunities. (Demo only.)</p>
 
               <form class="newsletter" data-newsletter-form>
+                <p class="form-status" data-form-status role="status" aria-live="polite" aria-atomic="true" hidden></p>
                 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" />
                 <input type="hidden" name="_subject" value="Sikh Community London — Newsletter signup" />
                 <label class="field">
                   <span class="field-label">Email</span>
                   <input name="email" type="email" autocomplete="email" required placeholder="you@email.com" />
+                  <p class="field-error" data-field-error-for="email" hidden></p>
                 </label>
-                <button class="btn btn-primary" type="submit">Subscribe</button>
+                <button class="btn btn-primary" type="submit" data-submit-label>Subscribe</button>
                 <p class="fineprint">No spam. No tracking. Unsubscribe anytime.</p>
               </form>
 
