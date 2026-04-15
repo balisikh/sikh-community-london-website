@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sikh Community London — Project Documentation</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 11pt;
+        line-height: 1.45;
+        color: #111;
+        max-width: 210mm;
+        margin: 0 auto;
+        padding: 12mm 14mm 20mm;
+      }
+      h1 {
+        font-size: 20pt;
+        margin: 0 0 6pt;
+        font-weight: 700;
+      }
+      .meta {
+        font-size: 10pt;
+        color: #444;
+        margin-bottom: 18pt;
+      }
+      h2 {
+        font-size: 14pt;
+        margin: 22pt 0 8pt;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 4pt;
+      }
+      h3 {
+        font-size: 12pt;
+        margin: 16pt 0 6pt;
+      }
+      p {
+        margin: 0 0 8pt;
+      }
+      ul,
+      ol {
+        margin: 0 0 10pt 1.1em;
+        padding-left: 1em;
+      }
+      li {
+        margin-bottom: 4pt;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10pt;
+        margin: 10pt 0 14pt;
+      }
+      th,
+      td {
+        border: 1px solid #bbb;
+        padding: 6pt 8pt;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f3f3f3;
+        font-weight: 600;
+      }
+      .pdf-howto {
+        background: #e8f4ea;
+        border: 1px solid #0b3d2e;
+        padding: 10pt 12pt;
+        margin: 0 0 18pt;
+        border-radius: 4px;
+        font-size: 10pt;
+      }
+      .pdf-howto strong {
+        display: block;
+        margin-bottom: 4pt;
+        font-size: 11pt;
+      }
+      code {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 0.95em;
+        background: #f5f5f5;
+        padding: 0 3px;
+      }
+      a {
+        color: #0b3d2e;
+      }
+      .footer-note {
+        margin-top: 24pt;
+        font-size: 9pt;
+        color: #666;
+      }
+      @media print {
+        body {
+          padding: 0;
+        }
+        .pdf-howto {
+          border: 1px dashed #999;
+          background: #fff;
+        }
+        a {
+          color: #000;
+          text-decoration: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pdf-howto">
+      <strong>Save this document as a PDF</strong>
+      Open this file in Chrome or Edge, press <kbd>Ctrl</kbd>+<kbd>P</kbd> (Mac: <kbd>Cmd</kbd>+<kbd>P</kbd>), choose
+      <strong>Save as PDF</strong> or <strong>Microsoft Print to PDF</strong>, then save. For the best layout, enable
+      <strong>Background graphics</strong> if your browser offers it.
+    </div>
+
+    <h1>Sikh Community London — Project Documentation</h1>
+    <p class="meta">
+      <strong>Document version:</strong> 1.0 &nbsp;|&nbsp; <strong>Date:</strong> April 2026 &nbsp;|&nbsp;
+      <strong>Project type:</strong> Static website (HTML, CSS, JavaScript)
+    </p>
+
+    <h2>1. What is this project?</h2>
+    <p>
+      <strong>Sikh Community London</strong> is a multi-page, mobile-friendly website aimed at the Sikh community in
+      London. It acts as a simple <strong>community hub</strong> for:
+    </p>
+    <ul>
+      <li>
+        Discovering <strong>events</strong> (kirtan, classes, talks, seva, family programmes) with filtering and calendar
+        export
+      </li>
+      <li>Learning about <strong>gurdwaras and sangat</strong> by area (starter content)</li>
+      <li>
+        Browsing <strong>resources</strong> (learning, wellbeing, newcomers, emergency guidance placeholders)
+      </li>
+      <li>Reading about <strong>seva</strong> (volunteering) opportunities</li>
+      <li><strong>Contacting</strong> the community via forms (when connected to a form service)</li>
+      <li>Legal and attribution pages: <strong>Privacy</strong>, <strong>Terms</strong>, <strong>Credits</strong></li>
+    </ul>
+    <p>
+      The site is implemented as a <strong>static site</strong>: there is no custom server-side application in the
+      repository. Pages are standard <code>.html</code> files, styling is in <code>styles.css</code>, and behaviour
+      (language, events, navigation, forms) is in <code>script.js</code>. Optional email delivery for forms uses
+      <strong>Formspree</strong> endpoints configured in <code>config.js</code>.
+    </p>
+
+    <p><strong>Technology summary</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Technology</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Markup</td>
+          <td>HTML5, semantic landmarks (<code>header</code>, <code>main</code>, <code>nav</code>, <code>section</code>)</td>
+        </tr>
+        <tr>
+          <td>Styling</td>
+          <td>CSS (custom properties, responsive layout, Gurmukhi font via Google Fonts)</td>
+        </tr>
+        <tr>
+          <td>Behaviour</td>
+          <td>Vanilla JavaScript (no React/Vue build step)</td>
+        </tr>
+        <tr>
+          <td>Fonts</td>
+          <td>Inter + Tiro Gurmukhi (Google Fonts)</td>
+        </tr>
+        <tr>
+          <td>Forms (optional)</td>
+          <td>Formspree (<code>fetch</code> POST from the browser)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Why does this project exist?</h2>
+    <p>The purpose is to give London sangat a <strong>clear, respectful, and practical</strong> place online to:</p>
+    <ol>
+      <li><strong>Find connection</strong> — events and local context without needing a heavy social platform.</li>
+      <li>
+        <strong>Lower barriers</strong> — simple navigation, skip links, language toggle (English / Punjabi script).
+      </li>
+      <li>
+        <strong>Stay maintainable</strong> — community volunteers can update copy in HTML and the <code>EVENTS</code>
+        list in <code>script.js</code> without a complex CMS (unless you add one later).
+      </li>
+      <li>
+        <strong>Respect privacy</strong> — no trackers are required by the template; forms can be wired to external email
+        services instead of running a private mail server.
+      </li>
+    </ol>
+    <p>
+      The <strong>About</strong> page in the site explains purpose, values, and how non-technical contributors can help
+      (events, resources, seva).
+    </p>
+
+    <h2>3. How the site was produced: planning, creating, and developing</h2>
+
+    <h3>3.1 Planning</h3>
+    <p>Typical planning steps for this kind of site:</p>
+    <ol>
+      <li><strong>Audience</strong> — Sikhs in London (families, students, newcomers, visitors).</li>
+      <li>
+        <strong>Core journeys</strong> — “What’s on?” → Events; “Where can I go?” → Gurdwaras; “I need help / learning”
+        → Resources; “I want to help” → Seva / Contact.
+      </li>
+      <li>
+        <strong>Content model</strong> — Multi-page structure with a shared header/footer pattern; events as a structured
+        list (id, title, type, area, date, etc.).
+      </li>
+      <li><strong>Accessibility &amp; language</strong> — Skip link, ARIA on menus, bilingual UI via a client-side dictionary.</li>
+      <li><strong>Deployment</strong> — Static hosting (e.g. Vercel) so updates flow from Git without a dedicated server.</li>
+    </ol>
+
+    <h3>3.2 Creating the structure</h3>
+    <p>Development followed a <strong>page-by-page</strong> pattern:</p>
+    <ul>
+      <li>
+        <strong>Shared chrome</strong> — Each page includes the same header (brand, language toggle, mobile nav) and links
+        to <code>styles.css</code> and <code>script.js</code>.
+      </li>
+      <li>
+        <strong>Home (<code>index.html</code>)</strong> — Hero, trust bullets, embedded sections summarising events,
+        gurdwaras, resources, seva, contact, and media.
+      </li>
+      <li>
+        <strong>Secondary pages</strong> — <code>about.html</code>, <code>events.html</code>, <code>gurdwaras.html</code>,
+        <code>resources.html</code>, <code>seva.html</code>, <code>contact.html</code>, plus <code>privacy.html</code>,
+        <code>terms.html</code>, <code>credits.html</code>.
+      </li>
+      <li>
+        <strong>Assets</strong> — Images under <code>assets/images/</code>; <code>credits.html</code> records attribution.
+      </li>
+    </ul>
+
+    <h3>3.3 Developing behaviour</h3>
+    <p>All interactive logic lives in <strong><code>script.js</code></strong>, loaded on pages that need it. The file is organised roughly as:</p>
+    <ul>
+      <li><strong>Data</strong> — <code>EVENTS</code> array (demo/sample events with computed upcoming dates).</li>
+      <li>
+        <strong>Internationalisation</strong> — <code>I18N</code> object with keys for English (<code>en</code>) and
+        Punjabi in Gurmukhi script (<code>pa</code>).
+      </li>
+      <li>
+        <strong>UI</strong> — Rendering event cards, filters, toasts, mobile navigation, Gurbani rotation on the home page.
+      </li>
+      <li>
+        <strong>Forms</strong> — <code>setupForms()</code> posts to Formspree URLs from <code>window.SCL_CONFIG</code> in
+        <code>config.js</code>.
+      </li>
+    </ul>
+
+    <h2>4. Features and how they were implemented</h2>
+
+    <h3>4.1 Responsive layout and design system</h3>
+    <ul>
+      <li>
+        <strong><code>styles.css</code></strong> defines layout (containers, grids, cards), typography, and colour theme
+        (e.g. deep green theme colour in meta and header).
+      </li>
+      <li>
+        <strong>Mobile navigation</strong> — <code>setupMobileNav()</code> toggles <code>data-nav-open</code> on the
+        header, updates <code>aria-expanded</code>, closes on link click, Escape, or outside click.
+      </li>
+    </ul>
+
+    <h3>4.2 English / Punjabi (Gurmukhi) language toggle</h3>
+    <ul>
+      <li><strong>Storage</strong> — Preference key <code>scl_lang</code> in <code>localStorage</code>.</li>
+      <li>
+        <strong>Toggle</strong> — <code>setupLanguageToggle()</code> switches between <code>en</code> and
+        <code>pa</code> and calls <code>applyLanguage()</code>.
+      </li>
+      <li>
+        <strong>Application</strong> — Elements use <code>data-i18n</code>, <code>data-i18n-html</code>,
+        <code>data-i18n-placeholder</code>, <code>data-i18n-aria-label</code>, <code>data-i18n-meta-content</code>, etc.
+        <code>applyLanguage()</code> walks the DOM and sets text, HTML, placeholders, and meta description from
+        <code>I18N</code>.
+      </li>
+      <li>
+        <strong>Document language</strong> — <code>html.lang</code> is set to <code>en-GB</code> or
+        <code>pa-Guru</code> as appropriate.
+      </li>
+      <li>
+        <strong>Dynamic content</strong> — After language change, <code>renderEvents()</code> and
+        <code>pickNextEvent()</code> run so event labels (e.g. “When:”) and dates use the same locale.
+      </li>
+    </ul>
+
+    <h3>4.3 Events list, filters, and search</h3>
+    <ul>
+      <li>
+        <strong>Source of truth</strong> — The <code>EVENTS</code> array at the top of <code>script.js</code>. Each event
+        has <code>id</code>, <code>title</code>, <code>type</code>, <code>area</code>, <code>venue</code>,
+        <code>dateISO</code>, <code>durationMins</code>, <code>audience</code>, <code>description</code>.
+      </li>
+      <li>
+        <strong>Date helpers</strong> — <code>nextWeekdayAt()</code> builds ISO dates for recurring-style demo events.
+      </li>
+      <li>
+        <strong>Rendering</strong> — <code>renderEvents()</code> sorts by date, filters with <code>matchesFilters()</code>,
+        and injects cards into <code>[data-events-grid]</code>. Empty state uses <code>[data-events-empty]</code>.
+      </li>
+      <li>
+        <strong>Filters</strong> — <code>setupFilters()</code> listens to type, area, and debounced search query;
+        <code>clear</code> resets filters and shows a toast.
+      </li>
+    </ul>
+
+    <h3>4.4 Calendar export (.ics) and share</h3>
+    <ul>
+      <li>
+        <strong>Add to calendar</strong> — <code>downloadIcs()</code> builds an iCalendar VEVENT (VCALENDAR 2.0), creates a
+        Blob, and triggers download.
+      </li>
+      <li>
+        <strong>Share</strong> — <code>shareEvent()</code> uses <code>navigator.share</code> when available; otherwise
+        copies text to the clipboard and shows a toast.
+      </li>
+    </ul>
+
+    <h3>4.5 “Next event” on home and event cards</h3>
+    <ul>
+      <li>
+        <strong>Next event</strong> — <code>pickNextEvent()</code> finds the earliest future event and writes to
+        <code>[data-next-event]</code>.
+      </li>
+      <li>
+        <strong>Gurbani rotation</strong> — <code>setupGurbaniRotation()</code> cycles lines and meanings on a timer on the
+        home page.
+      </li>
+    </ul>
+
+    <h3>4.6 Contact and newsletter forms</h3>
+    <ul>
+      <li>
+        <strong>Configuration</strong> — <code>config.js</code> sets <code>window.SCL_CONFIG.forms.contact</code> and
+        <code>window.SCL_CONFIG.forms.newsletter</code>.
+      </li>
+      <li>
+        <strong>Submission</strong> — <code>setupForms()</code> intercepts submit, checks honeypot <code>_gotcha</code>,
+        appends <code>page</code> and <code>lang</code>, and <code>fetch</code> POSTs to the Formspree endpoint with
+        <code>Accept: application/json</code>.
+      </li>
+      <li>
+        <strong>Without endpoints</strong> — If URLs are empty, the user sees a toast explaining that the form is not
+        configured yet.
+      </li>
+    </ul>
+
+    <h3>4.7 Accessibility</h3>
+    <ul>
+      <li>Skip link to <code>#main</code>.</li>
+      <li>Nav toggle with <code>aria-expanded</code> and <code>aria-controls</code>.</li>
+      <li>Semantic headings and <code>aria-labelledby</code> where used.</li>
+    </ul>
+
+    <h3>4.8 Legal and credits</h3>
+    <ul>
+      <li><strong>Privacy</strong> and <strong>Terms</strong> pages for policy text.</li>
+      <li><strong>Credits</strong> page for image licensing and attribution.</li>
+    </ul>
+
+    <h2>5. Step-by-step: hosting on Vercel</h2>
+    <p>
+      This repository is a <strong>static site</strong>. Vercel does not require a build command for plain HTML/CSS/JS if
+      the files are at the project root.
+    </p>
+
+    <h3>5.1 Prerequisites</h3>
+    <ul>
+      <li>A <strong>GitHub</strong> account and repository containing this project (push your local folder to GitHub).</li>
+      <li>
+        A <strong>Vercel</strong> account at <a href="https://vercel.com">https://vercel.com</a> (sign in with GitHub).
+      </li>
+    </ul>
+
+    <h3>5.2 Connect GitHub to Vercel</h3>
+    <ol>
+      <li>Log in to Vercel and click <strong>Add New…</strong> → <strong>Project</strong>.</li>
+      <li>
+        <strong>Import</strong> your GitHub repository. The first time, GitHub prompts you to
+        <strong>install the Vercel GitHub App</strong> and choose which repositories Vercel may access. Approve access for
+        the repo.
+      </li>
+      <li>
+        After import, Vercel links the project: <strong>every push</strong> to the chosen branch (usually
+        <code>main</code>) triggers a new deployment.
+      </li>
+    </ol>
+
+    <h3>5.3 Configure the project</h3>
+    <ol>
+      <li>
+        <strong>Framework Preset</strong> — Select <strong>Other</strong> (or “Vite” if you add a build later; for static
+        HTML, <strong>Other</strong> is fine).
+      </li>
+      <li><strong>Build Command</strong> — Leave <strong>empty</strong> (no build step).</li>
+      <li>
+        <strong>Output Directory</strong> — Leave default or use the project root if the UI asks; your
+        <code>index.html</code> must be at the root of what Vercel publishes.
+      </li>
+      <li>
+        <strong>Root Directory</strong> — If the site lives at repo root (as in this project), leave blank.
+      </li>
+    </ol>
+
+    <h3>5.4 Deploy</h3>
+    <ol>
+      <li>Click <strong>Deploy</strong>.</li>
+      <li>
+        Vercel builds (trivial for static files) and assigns a URL such as
+        <code>https://&lt;project&gt;.vercel.app</code>.
+      </li>
+      <li>Open the URL — you should see <code>index.html</code> as the home page.</li>
+    </ol>
+
+    <h3>5.5 Production checks</h3>
+    <ul>
+      <li>Open <strong>Events</strong> and <strong>Contact</strong> and confirm scripts load (check browser console for errors).</li>
+      <li>
+        <strong>Formspree</strong> forms must use <strong>HTTPS</strong> endpoints; Vercel serves the site over HTTPS by
+        default.
+      </li>
+      <li>After changing <code>config.js</code> with real Formspree URLs, redeploy (automatic on git push).</li>
+    </ul>
+
+    <h3>5.6 Optional: custom domain</h3>
+    <p>In Vercel → Project → <strong>Settings</strong> → <strong>Domains</strong>, add your domain and follow DNS instructions (CNAME or A records).</p>
+
+    <h2>6. How Vercel connects to GitHub (summary)</h2>
+    <ul>
+      <li><strong>GitHub</strong> stores the source code and history.</li>
+      <li>
+        The <strong>Vercel GitHub App</strong> receives webhooks when you push commits or pull requests.
+      </li>
+      <li>
+        <strong>Vercel</strong> clones the repo, runs the configured build (if any), and publishes static files to its CDN.
+      </li>
+      <li>
+        The live site URL reflects the <strong>latest successful deployment</strong> for the connected branch.
+      </li>
+    </ul>
+    <p>
+      Hosting is <strong>successful</strong> when: the repo structure is correct, <code>index.html</code> is reachable at
+      the root, assets use correct relative paths, and there are no build errors. For this project, no build means fewer
+      failure points.
+    </p>
+
+    <h2>7. Repository map (reference)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Path</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>index.html</code></td>
+          <td>Home page</td>
+        </tr>
+        <tr>
+          <td><code>about.html</code>, <code>events.html</code>, <code>gurdwaras.html</code>, <code>resources.html</code>, <code>seva.html</code>, <code>contact.html</code></td>
+          <td>Main sections</td>
+        </tr>
+        <tr>
+          <td><code>privacy.html</code>, <code>terms.html</code>, <code>credits.html</code></td>
+          <td>Legal / attribution</td>
+        </tr>
+        <tr>
+          <td><code>styles.css</code></td>
+          <td>Global styles</td>
+        </tr>
+        <tr>
+          <td><code>script.js</code></td>
+          <td>Events, i18n, nav, forms, utilities</td>
+        </tr>
+        <tr>
+          <td><code>config.js</code></td>
+          <td>Formspree endpoints (optional)</td>
+        </tr>
+        <tr>
+          <td><code>assets/images/</code></td>
+          <td>Images</td>
+        </tr>
+        <tr>
+          <td><code>README.md</code></td>
+          <td>Quick local run and edit instructions</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>8. Maintenance checklist</h2>
+    <ul>
+      <li>Update <strong><code>EVENTS</code></strong> in <code>script.js</code> for real listings.</li>
+      <li>Replace placeholder copy on <strong>Gurdwaras</strong> and <strong>Resources</strong> with vetted information.</li>
+      <li>Set <strong><code>config.js</code></strong> Formspree URLs for live contact/newsletter.</li>
+      <li>Keep <strong><code>credits.html</code></strong> aligned with images used.</li>
+      <li>After edits, <strong>commit and push</strong> to GitHub; Vercel redeploys automatically if connected.</li>
+    </ul>
+
+    <p class="footer-note">End of document.</p>
+  </body>
+</html>

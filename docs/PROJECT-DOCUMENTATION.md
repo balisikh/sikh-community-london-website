@@ -1,0 +1,207 @@
+# Sikh Community London — Project Documentation
+
+**Document version:** 1.0  
+**Date:** April 2026  
+**Project type:** Static website (HTML, CSS, JavaScript)
+
+---
+
+## 1. What is this project?
+
+**Sikh Community London** is a multi-page, mobile-friendly website aimed at the Sikh community in London. It acts as a simple **community hub** for:
+
+- Discovering **events** (kirtan, classes, talks, seva, family programmes) with filtering and calendar export  
+- Learning about **gurdwaras and sangat** by area (starter content)  
+- Browsing **resources** (learning, wellbeing, newcomers, emergency guidance placeholders)  
+- Reading about **seva** (volunteering) opportunities  
+- **Contacting** the community via forms (when connected to a form service)  
+- Legal and attribution pages: **Privacy**, **Terms**, **Credits**
+
+The site is implemented as a **static site**: there is no custom server-side application in the repository. Pages are standard `.html` files, styling is in `styles.css`, and behaviour (language, events, navigation, forms) is in `script.js`. Optional email delivery for forms uses **Formspree** endpoints configured in `config.js`.
+
+**Technology summary**
+
+| Layer | Technology |
+|--------|------------|
+| Markup | HTML5, semantic landmarks (`header`, `main`, `nav`, `section`) |
+| Styling | CSS (custom properties, responsive layout, Gurmukhi font via Google Fonts) |
+| Behaviour | Vanilla JavaScript (no React/Vue build step) |
+| Fonts | Inter + Tiro Gurmukhi (Google Fonts) |
+| Forms (optional) | Formspree (`fetch` POST from the browser) |
+
+---
+
+## 2. Why does this project exist?
+
+The purpose is to give London sangat a **clear, respectful, and practical** place online to:
+
+1. **Find connection** — events and local context without needing a heavy social platform.  
+2. **Lower barriers** — simple navigation, skip links, language toggle (English / Punjabi script).  
+3. **Stay maintainable** — community volunteers can update copy in HTML and the `EVENTS` list in `script.js` without a complex CMS (unless you add one later).  
+4. **Respect privacy** — no trackers are required by the template; forms can be wired to external email services instead of running a private mail server.
+
+The **About** page in the site explains purpose, values, and how non-technical contributors can help (events, resources, seva).
+
+---
+
+## 3. How the site was produced: planning, creating, and developing
+
+### 3.1 Planning
+
+Typical planning steps for this kind of site:
+
+1. **Audience** — Sikhs in London (families, students, newcomers, visitors).  
+2. **Core journeys** — “What’s on?” → Events; “Where can I go?” → Gurdwaras; “I need help / learning” → Resources; “I want to help” → Seva / Contact.  
+3. **Content model** — Multi-page structure with a shared header/footer pattern; events as a structured list (id, title, type, area, date, etc.).  
+4. **Accessibility & language** — Skip link, ARIA on menus, bilingual UI via a client-side dictionary.  
+5. **Deployment** — Static hosting (e.g. Vercel) so updates flow from Git without a dedicated server.
+
+### 3.2 Creating the structure
+
+Development followed a **page-by-page** pattern:
+
+- **Shared chrome** — Each page includes the same header (brand, language toggle, mobile nav) and links to `styles.css` and `script.js`.  
+- **Home (`index.html`)** — Hero, trust bullets, embedded sections summarising events, gurdwaras, resources, seva, contact, and media.  
+- **Secondary pages** — `about.html`, `events.html`, `gurdwaras.html`, `resources.html`, `seva.html`, `contact.html`, plus `privacy.html`, `terms.html`, `credits.html`.  
+- **Assets** — Images under `assets/images/`; `credits.html` records attribution.
+
+### 3.3 Developing behaviour
+
+All interactive logic lives in **`script.js`**, loaded on pages that need it. The file is organised roughly as:
+
+- **Data** — `EVENTS` array (demo/sample events with computed upcoming dates).  
+- **Internationalisation** — `I18N` object with keys for English (`en`) and Punjabi in Gurmukhi script (`pa`).  
+- **UI** — Rendering event cards, filters, toasts, mobile navigation, Gurbani rotation on the home page.  
+- **Forms** — `setupForms()` posts to Formspree URLs from `window.SCL_CONFIG` in `config.js`.
+
+---
+
+## 4. Features and how they were implemented
+
+### 4.1 Responsive layout and design system
+
+- **`styles.css`** defines layout (containers, grids, cards), typography, and colour theme (e.g. deep green theme colour in meta and header).  
+- **Mobile navigation** — `setupMobileNav()` toggles `data-nav-open` on the header, updates `aria-expanded`, closes on link click, Escape, or outside click.
+
+### 4.2 English / Punjabi (Gurmukhi) language toggle
+
+- **Storage** — Preference key `scl_lang` in `localStorage`.  
+- **Toggle** — `setupLanguageToggle()` switches between `en` and `pa` and calls `applyLanguage()`.  
+- **Application** — Elements use `data-i18n`, `data-i18n-html`, `data-i18n-placeholder`, `data-i18n-aria-label`, `data-i18n-meta-content`, etc. `applyLanguage()` walks the DOM and sets text, HTML, placeholders, and meta description from `I18N`.  
+- **Document language** — `html.lang` is set to `en-GB` or `pa-Guru` as appropriate.  
+- **Dynamic content** — After language change, `renderEvents()` and `pickNextEvent()` run so event labels (e.g. “When:”) and dates use the same locale.
+
+### 4.3 Events list, filters, and search
+
+- **Source of truth** — The `EVENTS` array at the top of `script.js`. Each event has `id`, `title`, `type`, `area`, `venue`, `dateISO`, `durationMins`, `audience`, `description`.  
+- **Date helpers** — `nextWeekdayAt()` builds ISO dates for recurring-style demo events.  
+- **Rendering** — `renderEvents()` sorts by date, filters with `matchesFilters()`, and injects cards into `[data-events-grid]`. Empty state uses `[data-events-empty]`.  
+- **Filters** — `setupFilters()` listens to type, area, and debounced search query; `clear` resets filters and shows a toast.
+
+### 4.4 Calendar export (.ics) and share
+
+- **Add to calendar** — `downloadIcs()` builds an iCalendar VEVENT (VCALENDAR 2.0), creates a Blob, and triggers download.  
+- **Share** — `shareEvent()` uses `navigator.share` when available; otherwise copies text to the clipboard and shows a toast.
+
+### 4.5 “Next event” on home and event cards
+
+- **Next event** — `pickNextEvent()` finds the earliest future event and writes to `[data-next-event]`.  
+- **Gurbani rotation** — `setupGurbaniRotation()` cycles lines and meanings on a timer on the home page.
+
+### 4.6 Contact and newsletter forms
+
+- **Configuration** — `config.js` sets `window.SCL_CONFIG.forms.contact` and `window.SCL_CONFIG.forms.newsletter`.  
+- **Submission** — `setupForms()` intercepts submit, checks honeypot `_gotcha`, appends `page` and `lang`, and `fetch` POSTs to the Formspree endpoint with `Accept: application/json`.  
+- **Without endpoints** — If URLs are empty, the user sees a toast explaining that the form is not configured yet.
+
+### 4.7 Accessibility
+
+- Skip link to `#main`.  
+- Nav toggle with `aria-expanded` and `aria-controls`.  
+- Semantic headings and `aria-labelledby` where used.
+
+### 4.8 Legal and credits
+
+- **Privacy** and **Terms** pages for policy text.  
+- **Credits** page for image licensing and attribution.
+
+---
+
+## 5. Step-by-step: hosting on Vercel
+
+This repository is a **static site**. Vercel does not require a build command for plain HTML/CSS/JS if the files are at the project root.
+
+### 5.1 Prerequisites
+
+- A **GitHub** account and repository containing this project (push your local folder to GitHub).  
+- A **Vercel** account at [https://vercel.com](https://vercel.com) (sign in with GitHub).
+
+### 5.2 Connect GitHub to Vercel
+
+1. Log in to Vercel and click **Add New…** → **Project**.  
+2. **Import** your GitHub repository.  
+   - The first time, GitHub prompts you to **install the Vercel GitHub App** and choose which repositories Vercel may access. Approve access for the repo.  
+3. After import, Vercel links the project: **every push** to the chosen branch (usually `main`) triggers a new deployment.
+
+### 5.3 Configure the project
+
+1. **Framework Preset** — Select **Other** (or “Vite” if you add a build later; for static HTML, **Other** is fine).  
+2. **Build Command** — Leave **empty** (no build step).  
+3. **Output Directory** — Leave default or use **`. `** (project root) if the UI asks for an output folder; your `index.html` must be at the root of what Vercel publishes.  
+4. **Root Directory** — If the site lives at repo root (as in this project), leave blank.
+
+### 5.4 Deploy
+
+1. Click **Deploy**.  
+2. Vercel builds (trivial for static files) and assigns a URL such as `https://<project>.vercel.app`.  
+3. Open the URL — you should see `index.html` as the home page.
+
+### 5.5 Production checks
+
+- Open **Events** and **Contact** and confirm scripts load (check browser console for errors).  
+- **Formspree** forms must use **HTTPS** endpoints; Vercel serves the site over HTTPS by default.  
+- After changing `config.js` with real Formspree URLs, redeploy (automatic on git push).
+
+### 5.6 Optional: custom domain
+
+In Vercel → Project → **Settings** → **Domains**, add your domain and follow DNS instructions (CNAME or A records).
+
+---
+
+## 6. How Vercel connects to GitHub (summary)
+
+- **GitHub** stores the source code and history.  
+- The **Vercel GitHub App** receives webhooks when you push commits or pull requests.  
+- **Vercel** clones the repo, runs the configured build (if any), and publishes static files to its CDN.  
+- The live site URL always reflects the **latest successful deployment** for the connected branch.
+
+This is why hosting is **successful** when: the repo structure is correct, `index.html` is reachable at the root, assets use correct relative paths, and there are no build errors. For this project, no build means fewer failure points.
+
+---
+
+## 7. Repository map (reference)
+
+| Path | Role |
+|------|------|
+| `index.html` | Home page |
+| `about.html`, `events.html`, `gurdwaras.html`, `resources.html`, `seva.html`, `contact.html` | Main sections |
+| `privacy.html`, `terms.html`, `credits.html` | Legal / attribution |
+| `styles.css` | Global styles |
+| `script.js` | Events, i18n, nav, forms, utilities |
+| `config.js` | Formspree endpoints (optional) |
+| `assets/images/` | Images |
+| `README.md` | Quick local run and edit instructions |
+
+---
+
+## 8. Maintenance checklist
+
+- Update **`EVENTS`** in `script.js` for real listings.  
+- Replace placeholder copy on **Gurdwaras** and **Resources** with vetted information.  
+- Set **`config.js`** Formspree URLs for live contact/newsletter.  
+- Keep **`credits.html`** aligned with images used.  
+- After edits, **commit and push** to GitHub; Vercel redeploys automatically if connected.
+
+---
+
+*End of document.*
