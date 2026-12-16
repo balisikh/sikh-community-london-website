@@ -19,19 +19,74 @@ These figures were taken from the production site, [sikh-community-london-websit
 - About states the purpose, values, and how someone can contribute.
 - The pages are static HTML, CSS, and JavaScript. The listings shown are the current sample content on the live site.
 
-![Figure 1. Home — headline, actions, daily reflection, and the next event.](docs/screenshots/01-home.png)
+![Home page](docs/screenshots/01-home.png)
 
-![Figure 2. About — purpose, values, and how to contribute.](docs/screenshots/02-about.png)
+**Figure 1. Home — what this screenshot is talking about**
 
-![Figure 3. Events — filters and programme cards with calendar and share actions.](docs/screenshots/03-events.png)
+- The welcome line “Find sangat, discover seva, and stay connected.”
+- The buttons “See upcoming events” and “Volunteer (Seva)”.
+- The three pills: Weekly programmes and classes, London gurdwaras and support, and Seva volunteering opportunities.
+- Today’s Gurbani reflection.
+- The next listed event, Friday Evening Kirtan & Simran.
+- The “Weather-ready” line, “Bring a scarf & water”.
+- “Built for the community”: mobile-friendly layout, no trackers, and easy to extend.
+- The credited photograph, “A moment of serenity”.
 
-![Figure 4. Gurdwaras — area guides and a first-visit checklist.](docs/screenshots/04-gurdwaras.png)
+![About page](docs/screenshots/02-about.png)
 
-![Figure 5. Resources — learning, wellbeing, and newcomer guidance.](docs/screenshots/05-resources.png)
+**Figure 2. About — what this screenshot is talking about**
 
-![Figure 6. Seva — volunteering introduction and reflection.](docs/screenshots/06-seva.png)
+- Purpose: help students, families, newcomers, and visitors find sangat and programmes.
+- Values: respect and inclusivity, accuracy, and privacy.
+- How to contribute: send event details, suggest resources, or offer seva, with “Send details” and “Seva ideas”.
+- What’s next: an interactive map, a live contact form, and easier event editing, with “View events” and “Privacy”.
 
-![Figure 7. Contact — message form and newsletter signup.](docs/screenshots/07-contact.png)
+![Events page](docs/screenshots/03-events.png)
+
+**Figure 3. Events — what this screenshot is talking about**
+
+- The note that this is a sample list edited in the `EVENTS` array in `script.js`.
+- Filters for type and area, and a search box.
+- Programme cards for kirtan, a youth talk, a Gurmukhi class, seva, and family storytime, each with when, where, and who it is for.
+- “Add to calendar” and “Share” on each card.
+
+![Gurdwaras page](docs/screenshots/04-gurdwaras.png)
+
+**Figure 4. Gurdwaras — what this screenshot is talking about**
+
+- Area guides for Southall (West), Ilford (East), and Hounslow (West), including divan, classes, youth programmes, langar, and support.
+- The reminder to check official announcements before travelling.
+- “First time visiting a gurdwara?”: cover your head, remove shoes, dress modestly, silence phones, and follow photo guidance.
+- “Want a proper map + vetted list?”, with “Send gurdwara details” and “See resources”.
+
+![Resources page](docs/screenshots/05-resources.png)
+
+**Figure 5. Resources — what this screenshot is talking about**
+
+- Learning: Gurmukhi, Punjabi, kirtan, and Sikh history, for beginners, youth, and adults.
+- Wellbeing: peer support, NHS and GP guidance, marked confidential and community-first.
+- New to London: visiting a gurdwara, local groups, and transport, for students, families, and visitors.
+- Emergency / urgent help, with a note to replace the placeholder numbers.
+- “Suggest a resource”, with links to the suggestion form and Privacy.
+
+![Seva page](docs/screenshots/06-seva.png)
+
+**Figure 6. Seva — what this screenshot is talking about**
+
+- The line “Small consistent seva builds community”, and the offer to help for even one hour a week.
+- The buttons “See opportunities” and “Volunteer”.
+- The reflection in Gurmukhi about selfless seva.
+- The credited langar photograph.
+- The start of the opportunity cards: Langar and hospitality, and Community support.
+
+![Contact page](docs/screenshots/07-contact.png)
+
+**Figure 7. Contact — what this screenshot is talking about**
+
+- The message form: your name, email, reason, and message, with “Send message” and “Reset”.
+- The note that the form is a demo until it is connected to a service such as Formspree.
+- The optional newsletter signup.
+- The Privacy card, “Please avoid sharing personal data about others without consent”, with “Read privacy note” and “About”.
 
 ## Run it
 
