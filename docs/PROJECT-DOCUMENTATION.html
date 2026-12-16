@@ -135,7 +135,7 @@
 
     <h1>Sikh Community London — Project Documentation</h1>
     <p class="meta">
-      <strong>Document version:</strong> 1.1 &nbsp;|&nbsp; <strong>Date:</strong> 16 December 2026 &nbsp;|&nbsp;
+      <strong>Document version:</strong> 1.2 &nbsp;|&nbsp; <strong>Date:</strong> 16 December 2026 &nbsp;|&nbsp;
       <strong>Project type:</strong> Static website (HTML, CSS, JavaScript)
     </p>
 
@@ -575,6 +575,29 @@
       <li>Set <strong><code>config.js</code></strong> Formspree URLs for live contact/newsletter.</li>
       <li>Keep <strong><code>credits.html</code></strong> aligned with images used.</li>
       <li>After edits, <strong>commit and push</strong> to GitHub; Vercel redeploys automatically if connected.</li>
+    </ul>
+
+    <h2>9. Full summary: everything that makes the Sikh Community London website</h2>
+    <ul>
+      <li><strong>Name and purpose</strong> — Sikh Community London is a community hub for London sangat, built around Sangat, Seva, and Simran.</li>
+      <li><strong>Audience</strong> — Families, students, newcomers, visitors, and volunteers who need events, local context, learning, and ways to help.</li>
+      <li><strong>Kind of product</strong> — A multi-page static website. There is no application server, database, or framework build.</li>
+      <li><strong>How it is made</strong> — HTML pages, one shared stylesheet (<code>styles.css</code>), and one shared script (<code>script.js</code>). Optional form delivery is configured in <code>config.js</code>.</li>
+      <li><strong>Look</strong> — A deep green theme, gold accents, the ੴ mark, Inter for interface text, and Tiro Gurmukhi for Gurbani.</li>
+      <li><strong>Home</strong> — A welcome headline, calls to events and seva, a rotating daily reflection, the next listed event, community notes, and a credited photograph.</li>
+      <li><strong>About</strong> — Purpose, values, and how a non-technical person can contribute events, resources, or seva.</li>
+      <li><strong>Events</strong> — Sample programmes for kirtan, classes, talks, seva, and family sessions, with type, area, and search filters, plus Add to calendar and Share.</li>
+      <li><strong>Gurdwaras</strong> — Area guides for Southall, Ilford, and Hounslow, and a first-visit checklist. Timings are meant to be checked on official channels.</li>
+      <li><strong>Resources</strong> — Starting points for learning, wellbeing, settling in London, and urgent help.</li>
+      <li><strong>Seva</strong> — Langar and hospitality, community support, teaching and mentoring, and digital seva.</li>
+      <li><strong>Contact</strong> — A message form (name, email, reason, message) and a separate newsletter signup. Both stay on the device until Formspree endpoints are added.</li>
+      <li><strong>Legal pages</strong> — Privacy, Terms, and image credits.</li>
+      <li><strong>Language</strong> — English and Punjabi in Gurmukhi, switched from the header and remembered in the browser.</li>
+      <li><strong>Access</strong> — A skip link, labelled navigation, and a menu that collapses on a narrow screen.</li>
+      <li><strong>Privacy stance</strong> — No trackers are built in. Forms use a honeypot field and only send data when a form service is connected.</li>
+      <li><strong>Where it runs</strong> — Production is <a href="https://sikh-community-london-website.vercel.app/">sikh-community-london-website.vercel.app</a>. Pushes to <code>main</code> on GitHub deploy through Vercel. GitHub Pages also publishes the public repository.</li>
+      <li><strong>How it is maintained</strong> — Edit the HTML for page text, the <code>EVENTS</code> list in <code>script.js</code> for programmes, and <code>config.js</code> when the contact forms should send email.</li>
+      <li><strong>What is still sample content</strong> — Event dates, gurdwara area notes, and resource links are starter material until the community replaces them with vetted details.</li>
     </ul>
 
     <p class="footer-note">End of document.</p>
