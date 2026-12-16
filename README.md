@@ -2,6 +2,37 @@
 
 This is a simple HTML/CSS/JS website starter for the Sikh community in London.
 
+## Screenshots of the live site
+
+These figures were taken from the production site, [sikh-community-london-website.vercel.app](https://sikh-community-london-website.vercel.app/), on 16 December 2026. They sit here, straight after the project overview, because that is where a reader looks for what the finished website looks like.
+
+**Summary of the live site**
+
+- The public address is the Vercel production site linked above.
+- The header carries the ੴ mark, the name Sikh Community London, the line Sangat • Seva • Simran, an English / Punjabi language control, and links for Home, About, Events, Gurdwaras, Resources, Seva, and Contact.
+- Home introduces the hub, a daily Gurbani reflection, the next listed event, and a short “built for the community” note.
+- Events lists sample programmes with type and area filters, search, and Add to calendar and Share actions.
+- Gurdwaras groups sangat by area (Southall, Ilford, Hounslow) and includes a first-visit checklist.
+- Resources covers learning, wellbeing, settling in London, and urgent-help guidance.
+- Seva describes langar, community support, teaching, and digital volunteering.
+- Contact collects a name, email, reason, and message, with a separate newsletter signup.
+- About states the purpose, values, and how someone can contribute.
+- The pages are static HTML, CSS, and JavaScript. The listings shown are the current sample content on the live site.
+
+![Figure 1. Home — headline, actions, daily reflection, and the next event.](docs/screenshots/01-home.png)
+
+![Figure 2. About — purpose, values, and how to contribute.](docs/screenshots/02-about.png)
+
+![Figure 3. Events — filters and programme cards with calendar and share actions.](docs/screenshots/03-events.png)
+
+![Figure 4. Gurdwaras — area guides and a first-visit checklist.](docs/screenshots/04-gurdwaras.png)
+
+![Figure 5. Resources — learning, wellbeing, and newcomer guidance.](docs/screenshots/05-resources.png)
+
+![Figure 6. Seva — volunteering introduction and reflection.](docs/screenshots/06-seva.png)
+
+![Figure 7. Contact — message form and newsletter signup.](docs/screenshots/07-contact.png)
+
 ## Run it
 
 ### Option A: open directly
