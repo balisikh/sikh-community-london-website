@@ -96,13 +96,27 @@
         font-size: 9pt;
         color: #666;
       }
+      figure {
+        margin: 10pt 0 16pt;
+        page-break-inside: avoid;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      figcaption {
+        font-size: 9.5pt;
+        color: #333;
+        margin-top: 4pt;
+      }
       @media print {
         body {
           padding: 0;
         }
         .pdf-howto {
-          border: 1px dashed #999;
-          background: #fff;
+          display: none;
         }
         a {
           color: #000;
@@ -121,7 +135,7 @@
 
     <h1>Sikh Community London — Project Documentation</h1>
     <p class="meta">
-      <strong>Document version:</strong> 1.0 &nbsp;|&nbsp; <strong>Date:</strong> April 2026 &nbsp;|&nbsp;
+      <strong>Document version:</strong> 1.1 &nbsp;|&nbsp; <strong>Date:</strong> 16 December 2026 &nbsp;|&nbsp;
       <strong>Project type:</strong> Static website (HTML, CSS, JavaScript)
     </p>
 
@@ -181,6 +195,56 @@
         </tr>
       </tbody>
     </table>
+
+    <h2>Screenshots of the live site</h2>
+    <p>
+      These figures were taken from the production site,
+      <a href="https://sikh-community-london-website.vercel.app/">sikh-community-london-website.vercel.app</a>,
+      on 16 December 2026. They are placed here, straight after the project overview, because that is where a reader
+      looks for what the finished website looks like before the planning and technical sections.
+    </p>
+    <p><strong>Summary of the live site</strong></p>
+    <ul>
+      <li>The public address is the Vercel production site linked above.</li>
+      <li>The header carries the ੴ mark, the name Sikh Community London, the line Sangat • Seva • Simran, an English / Punjabi language control, and links for Home, About, Events, Gurdwaras, Resources, Seva, and Contact.</li>
+      <li>Home introduces the hub, a daily Gurbani reflection, the next listed event, and a short “built for the community” note.</li>
+      <li>Events lists sample programmes with type and area filters, search, and Add to calendar and Share actions.</li>
+      <li>Gurdwaras groups sangat by area (Southall, Ilford, Hounslow) and includes a first-visit checklist.</li>
+      <li>Resources covers learning, wellbeing, settling in London, and urgent-help guidance.</li>
+      <li>Seva describes langar, community support, teaching, and digital volunteering.</li>
+      <li>Contact collects a name, email, reason, and message, with a separate newsletter signup.</li>
+      <li>About states the purpose, values, and how someone can contribute.</li>
+      <li>The pages are static HTML, CSS, and JavaScript. The listings shown are the current sample content on the live site.</li>
+    </ul>
+
+    <figure>
+      <img src="./screenshots/01-home.png" alt="Home page of Sikh Community London on Vercel" />
+      <figcaption>Figure 1. Home — headline, actions, daily reflection, and the next event.</figcaption>
+    </figure>
+    <figure>
+      <img src="./screenshots/02-about.png" alt="About page on Vercel" />
+      <figcaption>Figure 2. About — purpose, values, and how to contribute.</figcaption>
+    </figure>
+    <figure>
+      <img src="./screenshots/03-events.png" alt="Events list on Vercel" />
+      <figcaption>Figure 3. Events — filters and programme cards with calendar and share actions.</figcaption>
+    </figure>
+    <figure>
+      <img src="./screenshots/04-gurdwaras.png" alt="Gurdwaras page on Vercel" />
+      <figcaption>Figure 4. Gurdwaras — area guides and a first-visit checklist.</figcaption>
+    </figure>
+    <figure>
+      <img src="./screenshots/05-resources.png" alt="Resources page on Vercel" />
+      <figcaption>Figure 5. Resources — learning, wellbeing, and newcomer guidance.</figcaption>
+    </figure>
+    <figure>
+      <img src="./screenshots/06-seva.png" alt="Seva page on Vercel" />
+      <figcaption>Figure 6. Seva — volunteering introduction and reflection.</figcaption>
+    </figure>
+    <figure>
+      <img src="./screenshots/07-contact.png" alt="Contact page on Vercel" />
+      <figcaption>Figure 7. Contact — message form and newsletter signup.</figcaption>
+    </figure>
 
     <h2>2. Why does this project exist?</h2>
     <p>The purpose is to give London sangat a <strong>clear, respectful, and practical</strong> place online to:</p>
@@ -496,6 +560,10 @@
         <tr>
           <td><code>README.md</code></td>
           <td>Quick local run and edit instructions</td>
+        </tr>
+        <tr>
+          <td><code>docs/screenshots/</code></td>
+          <td>Live Vercel screenshots used in this document</td>
         </tr>
       </tbody>
     </table>

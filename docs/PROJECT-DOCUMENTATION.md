@@ -1,7 +1,7 @@
 # Sikh Community London — Project Documentation
 
-**Document version:** 1.0  
-**Date:** April 2026  
+**Document version:** 1.1  
+**Date:** 16 December 2026  
 **Project type:** Static website (HTML, CSS, JavaScript)
 
 ---
@@ -28,6 +28,39 @@ The site is implemented as a **static site**: there is no custom server-side app
 | Behaviour | Vanilla JavaScript (no React/Vue build step) |
 | Fonts | Inter + Tiro Gurmukhi (Google Fonts) |
 | Forms (optional) | Formspree (`fetch` POST from the browser) |
+
+---
+
+## Screenshots of the live site
+
+These figures were taken from the production site, [sikh-community-london-website.vercel.app](https://sikh-community-london-website.vercel.app/), on 16 December 2026. They sit here, straight after the project overview, because that is where a reader looks for what the finished website looks like before the planning and technical sections.
+
+**Summary of the live site**
+
+- The public address is the Vercel production site linked above.
+- The header carries the ੴ mark, the name Sikh Community London, the line Sangat • Seva • Simran, an English / Punjabi language control, and links for Home, About, Events, Gurdwaras, Resources, Seva, and Contact.
+- Home introduces the hub, a daily Gurbani reflection, the next listed event, and a short “built for the community” note.
+- Events lists sample programmes with type and area filters, search, and Add to calendar and Share actions.
+- Gurdwaras groups sangat by area (Southall, Ilford, Hounslow) and includes a first-visit checklist.
+- Resources covers learning, wellbeing, settling in London, and urgent-help guidance.
+- Seva describes langar, community support, teaching, and digital volunteering.
+- Contact collects a name, email, reason, and message, with a separate newsletter signup.
+- About states the purpose, values, and how someone can contribute.
+- The pages are static HTML, CSS, and JavaScript. The listings shown are the current sample content on the live site.
+
+![Figure 1. Home — headline, actions, daily reflection, and the next event.](./screenshots/01-home.png)
+
+![Figure 2. About — purpose, values, and how to contribute.](./screenshots/02-about.png)
+
+![Figure 3. Events — filters and programme cards with calendar and share actions.](./screenshots/03-events.png)
+
+![Figure 4. Gurdwaras — area guides and a first-visit checklist.](./screenshots/04-gurdwaras.png)
+
+![Figure 5. Resources — learning, wellbeing, and newcomer guidance.](./screenshots/05-resources.png)
+
+![Figure 6. Seva — volunteering introduction and reflection.](./screenshots/06-seva.png)
+
+![Figure 7. Contact — message form and newsletter signup.](./screenshots/07-contact.png)
 
 ---
 
@@ -191,6 +224,7 @@ This is why hosting is **successful** when: the repo structure is correct, `inde
 | `config.js` | Formspree endpoints (optional) |
 | `assets/images/` | Images |
 | `README.md` | Quick local run and edit instructions |
+| `docs/screenshots/` | Live Vercel screenshots used in this document |
 
 ---
 
